@@ -106,6 +106,10 @@ export const panoramaNodes = [
       description: '组织架构设计、时间轴规划、预算编制、标准体系输出',
       deliverables: ['业务全景计划（含16个附件）', '组织架构图', '时间轴计划', '预算表'],
       tools: ['16个核心附件模板', '组织架构模板', '时间轴模板', '预算模板'],
+      attachments: [
+        { name: '附件1-项目组织架构明细及上人计划模板', path: '/attachments/附件1-《项目组织架构明细及上人计划》模板.xlsx' },
+        { name: '附件4-资管预算模板', path: '/attachments/附件4-资管预算模板.xlsx' }
+      ],
       cases: ['五华数字经济产业园', '咸阳湖'],
       relatedKb: ['kb-012', 'kb-015'],
       relatedModel: ['model-006']
@@ -120,6 +124,9 @@ export const panoramaNodes = [
       description: '设计图纸审核、运营需求提资、功能前置需求输出',
       deliverables: ['设计审核报告', '运营需求提资清单', '设计优化建议'],
       tools: ['设计审核清单', '运营需求标准', '图纸审核模板'],
+      attachments: [
+        { name: '附件2-业态落位图模板', path: '/attachments/附件2-业态落位图模板.pdf' }
+      ],
       cases: ['浙里嘉善外摆空间规制', '咸阳湖提资改造'],
       relatedKb: ['kb-016', 'kb-017']
     }
@@ -174,6 +181,9 @@ export const panoramaNodes = [
       description: '招商策略制定、招商政策设计、招商节奏规划、招商手册编制',
       deliverables: ['招商策略方案', '招商手册', '招商政策', '招商时间表'],
       tools: ['招商策略模板', '招商手册模板', '政策设计工具'],
+      attachments: [
+        { name: '附件11-招商自查报告', path: '/attachments/附件11-招商自查报告.docx' }
+      ],
       cases: ['合庆里4个月100%招商率', '浙里嘉善50天开业'],
       relatedKb: ['kb-001', 'kb-021'],
       relatedModel: ['model-003', 'model-008']
@@ -188,6 +198,9 @@ export const panoramaNodes = [
       description: '品牌库建立、资源机会池管理、意向品牌筛选评估',
       deliverables: ['品牌库', '资源机会池', '品牌评估报告'],
       tools: ['品牌库管理表', '品牌评估矩阵', '资源对接流程'],
+      attachments: [
+        { name: '附件10-租户基础信息表', path: '/attachments/附件10-租户基础信息表.xls' }
+      ],
       cases: ['浙里嘉善50%首店率', '虹桥公园27个点位'],
       relatedKb: ['kb-022'],
       relatedModel: ['model-003']
@@ -216,6 +229,10 @@ export const panoramaNodes = [
       description: '业态落位优化、品牌组合调整、CAD图纸制作',
       deliverables: ['品牌落位图（CAD+PPT）', '业态组合表', '租金分解表'],
       tools: ['CAD制图标准', '落位优化工具', '租金测算表'],
+      attachments: [
+        { name: '附件2-业态落位图模板', path: '/attachments/附件2-业态落位图模板.pdf' },
+        { name: '附件3-租金分解方案模板', path: '/attachments/附件3-租金分解方案模板.xls' }
+      ],
       cases: ['合庆里28个新品牌', '咸阳湖半年12间'],
       relatedKb: ['kb-002', 'kb-003']
     }
@@ -243,6 +260,12 @@ export const panoramaNodes = [
       description: '团队组建、租户装修管理、开业条件检查、开业活动策划',
       deliverables: ['开业筹备方案', '开业活动方案', '开业检查清单'],
       tools: ['开业筹备清单', '装修验收表', '开业条件检查表'],
+      attachments: [
+        { name: '附件7-租户开业倒排计划管控一览表', path: '/attachments/附件7-租户开业倒排计划管控一览表.xls' },
+        { name: '附件13-开业营运条件联合检查', path: '/attachments/附件13-开业营运条件联合检查.xlsx' },
+        { name: '附件14-租户发票准备检查确认表', path: '/attachments/附件14-租户发票准备检查确认表.xlsx' },
+        { name: '附件15-商铺装修验收表', path: '/attachments/附件15-商铺装修验收表.xlsx' }
+      ],
       cases: ['浙里嘉善50天开业', '合庆里开业'],
       relatedKb: ['kb-005', 'kb-006', 'kb-025']
     }
@@ -256,6 +279,10 @@ export const panoramaNodes = [
       description: '租户关系管理、现场巡检、安全管理、设施设备维护',
       deliverables: ['运营周报/月报', '巡检记录', '问题处理记录'],
       tools: ['运营管理手册', '巡检清单', '应急预案'],
+      attachments: [
+        { name: '附件8-多经点位规划', path: '/attachments/附件8-多经点位规划.pptx' },
+        { name: '附件9-多经点位规划表', path: '/attachments/附件9-多经点位规划表.xlsx' }
+      ],
       cases: ['犀浦体育公园招商+物业一体化', '龙港图书馆'],
       relatedKb: ['kb-007', 'kb-008', 'kb-009']
     }
@@ -269,6 +296,12 @@ export const panoramaNodes = [
       description: '年度营销计划、活动策划执行、品牌传播、IP打造',
       deliverables: ['年度营销计划', '活动方案', '传播效果报告'],
       tools: ['营销计划模板', '活动策划模板', '传播效果评估表'],
+      attachments: [
+        { name: '附件5-年度推广计划表（预算）', path: '/attachments/附件5-年度推广计划表（预算）.xlsx' },
+        { name: '附件6-年度推广方案铺排计划书', path: '/attachments/附件6-年度推广方案铺排计划书.xlsx' },
+        { name: '附件12-营销大纲及排期模板', path: '/attachments/附件12-营销大纲及排期模板.xlsx' },
+        { name: '附件16-租户活动收集', path: '/attachments/附件16-租户活动收集.xlsx' }
+      ],
       cases: ['虹桥公园1500万曝光', '科幻馆70场商业活动', '东安湖3000万人次'],
       relatedKb: ['kb-026', 'kb-027'],
       relatedModel: ['model-009']

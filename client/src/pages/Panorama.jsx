@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Modal, Tag, Typography, List, Button, Divider, Space } from 'antd'
-import { BookOutlined, CalculatorOutlined, FileTextOutlined, ToolOutlined, TrophyOutlined, ClockCircleOutlined } from '@ant-design/icons'
+import { BookOutlined, CalculatorOutlined, FileTextOutlined, ToolOutlined, TrophyOutlined, ClockCircleOutlined, DownloadOutlined } from '@ant-design/icons'
 import './Panorama.css'
 import '../styles/darkTheme.css'
 import '../styles/unifiedDarkTheme.css'
@@ -180,6 +180,36 @@ function Panorama() {
                     <Tag key={index} className="panorama-modal-tag modal-tag-green">{item}</Tag>
                   ))}
                 </div>
+              </>
+            )}
+
+            {selectedTask.data.attachments && selectedTask.data.attachments.length > 0 && (
+              <>
+                <Divider orientation="left">
+                  <Space>
+                    <DownloadOutlined className="panorama-section-icon icon-deliverable" />
+                    <Text strong>附件下载</Text>
+                  </Space>
+                </Divider>
+                <List
+                  size="small"
+                  dataSource={selectedTask.data.attachments}
+                  renderItem={attachment => (
+                    <List.Item>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+                        <Text>{attachment.name}</Text>
+                        <Button
+                          type="primary"
+                          size="small"
+                          icon={<DownloadOutlined />}
+                          onClick={() => window.open(attachment.path, '_blank')}
+                        >
+                          下载
+                        </Button>
+                      </div>
+                    </List.Item>
+                  )}
+                />
               </>
             )}
 
