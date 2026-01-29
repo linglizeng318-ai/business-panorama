@@ -713,11 +713,13 @@
   animation: fadeIn 0.8s ease-out;
 }
 
-.strategy-subtitle {
+.strategy-title {
   text-align: center;
-  font-size: 15px !important;
-  color: rgba(255, 255, 255, 0.6) !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
   margin-bottom: 48px !important;
+  letter-spacing: 0.5px;
 }
 
 .strategy-timeline {

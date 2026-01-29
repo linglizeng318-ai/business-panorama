@@ -234,12 +234,9 @@ function Home() {
 
       {/* 业务推进策略 - 横向时间线 */}
       <div className="strategy-section">
-        <Title level={4} className="section-header">
-          业务推进策略
+        <Title level={4} className="strategy-title">
+          业务推进策略三阶段
         </Title>
-        <Paragraph className="strategy-subtitle">
-          从"求职者心态"转向"门诊专家心态"的三阶段推进方法
-        </Paragraph>
 
         <div className="strategy-timeline">
           {/* 阶段一 */}
