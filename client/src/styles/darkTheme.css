@@ -1,0 +1,457 @@
+/* ========================================
+   深色主题 - 统一配色方案
+   ======================================== */
+
+:root {
+  /* ===== 基础背景色 ===== */
+  --bg-primary: #0a0e27;           /* 主背景 - 深蓝紫 */
+  --bg-secondary: #151b35;         /* 次级背景 - 稍浅深蓝紫 */
+  --bg-tertiary: #1a1f3a;          /* 第三级背景 */
+
+  /* ===== 卡片样式 ===== */
+  --card-bg: rgba(255, 255, 255, 0.05);        /* 卡片背景 - 半透明白 */
+  --card-bg-hover: rgba(255, 255, 255, 0.08);  /* 卡片悬停 */
+  --card-border: rgba(255, 255, 255, 0.1);     /* 卡片边框 */
+  --card-border-hover: rgba(255, 255, 255, 0.2);
+
+  /* ===== 文字颜色 ===== */
+  --text-primary: #ffffff;                  /* 主文字 - 纯白 */
+  --text-secondary: rgba(255, 255, 255, 0.7);  /* 次级文字 */
+  --text-tertiary: rgba(255, 255, 255, 0.5);   /* 三级文字 */
+  --text-muted: rgba(255, 255, 255, 0.4);      /* 弱化文字 */
+
+  /* ===== 四个业务阶段（深色主题适配）===== */
+  --phase-1: #0ea5e9;              /* 天蓝 - 前策咨询（提亮） */
+  --phase-1-bg: rgba(14, 165, 233, 0.1);
+  --phase-1-border: rgba(14, 165, 233, 0.3);
+
+  --phase-2: #6366f1;              /* 靛蓝 - 管理咨询（提亮） */
+  --phase-2-bg: rgba(99, 102, 241, 0.1);
+  --phase-2-border: rgba(99, 102, 241, 0.3);
+
+  --phase-3: #a855f7;              /* 紫罗兰 - 招商执行（提亮） */
+  --phase-3-bg: rgba(168, 85, 247, 0.1);
+  --phase-3-border: rgba(168, 85, 247, 0.3);
+
+  --phase-4: #d946ef;              /* 品红 - 委托运营（提亮） */
+  --phase-4-bg: rgba(217, 70, 239, 0.1);
+  --phase-4-border: rgba(217, 70, 239, 0.3);
+
+  /* ===== 统一标签色（深色主题适配）===== */
+  --tag-delivery: #60a5fa;         /* 蓝色 - 交付物（提亮） */
+  --tag-delivery-bg: rgba(96, 165, 250, 0.15);
+  --tag-delivery-border: rgba(96, 165, 250, 0.3);
+
+  --tag-tools: #94a3b8;            /* 中性灰 - 工具（提亮） */
+  --tag-tools-bg: rgba(148, 163, 184, 0.15);
+  --tag-tools-border: rgba(148, 163, 184, 0.3);
+
+  --tag-cases: #fbbf24;            /* 琥珀色 - 案例（提亮） */
+  --tag-cases-bg: rgba(251, 191, 36, 0.15);
+  --tag-cases-border: rgba(251, 191, 36, 0.3);
+
+  /* ===== 按钮状态色 ===== */
+  --btn-default-bg: transparent;
+  --btn-default-text: var(--text-primary);
+  --btn-default-border: rgba(255, 255, 255, 0.2);
+
+  --btn-hover-bg: rgba(255, 255, 255, 0.1);
+  --btn-hover-border: rgba(255, 255, 255, 0.3);
+
+  --btn-active-bg: #4f46e5;        /* 激活状态 - 靛蓝 */
+  --btn-active-text: #ffffff;
+  --btn-active-border: #6366f1;
+  --btn-active-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+
+  /* ===== 渐变色 ===== */
+  --gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-phase: linear-gradient(135deg, var(--phase-1) 0%, var(--phase-4) 100%);
+  --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+
+  /* ===== 玻璃态效果 ===== */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-backdrop: blur(20px);
+
+  /* ===== 阴影 ===== */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+
+  /* ===== 边框圆角 ===== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ===== 动画时长 ===== */
+  --transition-fast: 0.2s;
+  --transition-base: 0.3s;
+  --transition-slow: 0.5s;
+}
+
+/* ========================================
+   导航按钮样式 - 三种状态
+   ======================================== */
+
+.nav-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 6px;
+
+  /* 默认状态 */
+  background: var(--btn-default-bg);
+  border: 1px solid var(--btn-default-border);
+  border-radius: var(--radius-md);
+  color: var(--btn-default-text);
+
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-base) cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* 悬停状态 */
+.nav-button:hover {
+  background: var(--btn-hover-bg);
+  border-color: var(--btn-hover-border);
+  transform: translateX(4px);
+}
+
+/* 激活状态 */
+.nav-button.active {
+  background: var(--btn-active-bg);
+  border-color: var(--btn-active-border);
+  color: var(--btn-active-text);
+  box-shadow: var(--btn-active-shadow);
+  font-weight: 600;
+}
+
+/* 图标样式 */
+.nav-button .icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.9;
+  transition: all var(--transition-base);
+}
+
+.nav-button:hover .icon {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.nav-button.active .icon {
+  opacity: 1;
+}
+
+/* NEW 徽章 */
+.nav-button .badge-new {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+}
+
+/* ========================================
+   深色卡片样式
+   ======================================== */
+
+.dark-card {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: all var(--transition-base) cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient-phase);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.dark-card:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.dark-card:hover::before {
+  opacity: 1;
+}
+
+/* 卡片标题 */
+.dark-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  background: var(--gradient-phase);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 卡片描述 */
+.dark-card-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* ========================================
+   阶段卡片（四个阶段）
+   ======================================== */
+
+.phase-card {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-base) cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.phase-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.phase-card:hover {
+  background: var(--card-bg-hover);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 四个阶段的左侧色条 */
+.phase-card.phase-1::before {
+  background: var(--phase-1);
+  box-shadow: 0 0 20px var(--phase-1);
+}
+
+.phase-card.phase-2::before {
+  background: var(--phase-2);
+  box-shadow: 0 0 20px var(--phase-2);
+}
+
+.phase-card.phase-3::before {
+  background: var(--phase-3);
+  box-shadow: 0 0 20px var(--phase-3);
+}
+
+.phase-card.phase-4::before {
+  background: var(--phase-4);
+  box-shadow: 0 0 20px var(--phase-4);
+}
+
+.phase-card:hover::before {
+  opacity: 1;
+}
+
+/* 阶段卡片标题 */
+.phase-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.phase-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.phase-card.phase-1 .phase-card-icon {
+  background: var(--phase-1-bg);
+  color: var(--phase-1);
+  border: 1px solid var(--phase-1-border);
+}
+
+.phase-card.phase-2 .phase-card-icon {
+  background: var(--phase-2-bg);
+  color: var(--phase-2);
+  border: 1px solid var(--phase-2-border);
+}
+
+.phase-card.phase-3 .phase-card-icon {
+  background: var(--phase-3-bg);
+  color: var(--phase-3);
+  border: 1px solid var(--phase-3-border);
+}
+
+.phase-card.phase-4 .phase-card-icon {
+  background: var(--phase-4-bg);
+  color: var(--phase-4);
+  border: 1px solid var(--phase-4-border);
+}
+
+/* 阶段卡片副标题 */
+.phase-card-subtitle {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  margin-bottom: 16px;
+}
+
+/* 阶段卡片描述 */
+.phase-card-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ========================================
+   标签样式（深色主题）
+   ======================================== */
+
+.dark-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  cursor: default;
+}
+
+.dark-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 交付物标签 */
+.dark-tag.tag-delivery {
+  background: var(--tag-delivery-bg);
+  color: var(--tag-delivery);
+  border: 1px solid var(--tag-delivery-border);
+}
+
+/* 工具标签 */
+.dark-tag.tag-tools {
+  background: var(--tag-tools-bg);
+  color: var(--tag-tools);
+  border: 1px solid var(--tag-tools-border);
+}
+
+/* 案例标签 */
+.dark-tag.tag-cases {
+  background: var(--tag-cases-bg);
+  color: var(--tag-cases);
+  border: 1px solid var(--tag-cases-border);
+}
+
+/* ========================================
+   通用辅助类
+   ======================================== */
+
+.dark-bg-primary {
+  background: var(--bg-primary);
+}
+
+.dark-bg-secondary {
+  background: var(--bg-secondary);
+}
+
+.dark-text-primary {
+  color: var(--text-primary);
+}
+
+.dark-text-secondary {
+  color: var(--text-secondary);
+}
+
+.dark-text-muted {
+  color: var(--text-muted);
+}
+
+/* 玻璃态容器 */
+.glass-container {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+/* 渐变文字 */
+.gradient-text {
+  background: var(--gradient-phase);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 发光效果 */
+.glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ========================================
+   响应式调整
+   ======================================== */
+
+@media (max-width: 768px) {
+  .dark-card,
+  .phase-card {
+    padding: 16px;
+  }
+
+  .phase-card-title {
+    font-size: 18px;
+  }
+
+  .phase-card-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,635 @@
+/* ========================================
+   统一深色主题配色系统 - 重庆城市运营系统
+   ======================================== */
+
+:root {
+  /* === 主色调 - 深蓝紫色系 === */
+  --theme-bg-primary: #1a1a2e;
+  --theme-bg-secondary: #16213e;
+  --theme-bg-tertiary: #0f1419;
+
+  /* === 导航栏背景 === */
+  --nav-bg-primary: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  --nav-bg-secondary: linear-gradient(180deg, #151b35 0%, #0f1428 100%);
+
+  /* === 内容区背景 === */
+  --content-bg-primary: #1a1a2e;
+  --content-bg-secondary: #16213e;
+  --content-bg-overlay: rgba(26, 26, 46, 0.95);
+
+  /* === 玻璃态卡片效果 === */
+  --glass-bg-light: rgba(255, 255, 255, 0.05);
+  --glass-bg-medium: rgba(255, 255, 255, 0.08);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(255, 255, 255, 0.2);
+  --glass-border-active: rgba(255, 255, 255, 0.3);
+
+  /* === 业务阶段配色 - 降低饱和度适配深色主题 === */
+  --stage-planning: #4f7cff;          /* 前策咨询 - 柔和蓝 */
+  --stage-planning-bg: rgba(79, 124, 255, 0.15);
+  --stage-planning-border: rgba(79, 124, 255, 0.3);
+
+  --stage-consulting: #9d5cff;        /* 管理咨询 - 柔和紫 */
+  --stage-consulting-bg: rgba(157, 92, 255, 0.15);
+  --stage-consulting-border: rgba(157, 92, 255, 0.3);
+
+  --stage-investment: #ff8c42;        /* 招商执行 - 柔和橙 */
+  --stage-investment-bg: rgba(255, 140, 66, 0.15);
+  --stage-investment-border: rgba(255, 140, 66, 0.3);
+
+  --stage-operation: #ff5c7c;         /* 委托运营 - 柔和红 */
+  --stage-operation-bg: rgba(255, 92, 124, 0.15);
+  --stage-operation-border: rgba(255, 92, 124, 0.3);
+
+  /* === 导航按钮状态配色 === */
+  --nav-btn-bg-default: transparent;
+  --nav-btn-bg-hover: rgba(255, 255, 255, 0.1);
+  --nav-btn-bg-active: #4f46e5;
+  --nav-btn-text-default: rgba(255, 255, 255, 0.75);
+  --nav-btn-text-hover: rgba(255, 255, 255, 0.9);
+  --nav-btn-text-active: #ffffff;
+  --nav-btn-border-default: rgba(255, 255, 255, 0.05);
+  --nav-btn-border-hover: rgba(255, 255, 255, 0.15);
+  --nav-btn-border-active: rgba(79, 70, 229, 0.5);
+
+  /* === 文字颜色 === */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --text-disabled: rgba(255, 255, 255, 0.3);
+
+  /* === 品牌色 - 渐变 === */
+  --gradient-blue: linear-gradient(135deg, #4f7cff 0%, #3b5ce5 100%);
+  --gradient-purple: linear-gradient(135deg, #9d5cff 0%, #7c3aed 100%);
+  --gradient-orange: linear-gradient(135deg, #ff8c42 0%, #f59e0b 100%);
+  --gradient-red: linear-gradient(135deg, #ff5c7c 0%, #ef4444 100%);
+  --gradient-cyan: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  --gradient-green: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  /* === 阴影系统 - 深色主题加强 === */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.7);
+  --shadow-glow-blue: 0 0 25px rgba(79, 124, 255, 0.3);
+  --shadow-glow-purple: 0 0 25px rgba(157, 92, 255, 0.3);
+  --shadow-glow-orange: 0 0 25px rgba(255, 140, 66, 0.3);
+
+  /* === 过渡动画 === */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* === 边框圆角 === */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+}
+
+/* ========================================
+   全局覆盖 - 应用深色主题
+   ======================================== */
+body {
+  background: var(--content-bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* === 主内容区背景 === */
+main {
+  background: var(--content-bg-primary) !important;
+}
+
+/* ========================================
+   导航按钮统一样式
+   ======================================== */
+.nav-btn,
+.sidebar-nav-btn {
+  background: var(--nav-btn-bg-default) !important;
+  color: var(--nav-btn-text-default) !important;
+  border: 1px solid var(--nav-btn-border-default) !important;
+  transition: all var(--transition-base) !important;
+}
+
+.nav-btn:hover,
+.sidebar-nav-btn:hover {
+  background: var(--nav-btn-bg-hover) !important;
+  color: var(--nav-btn-text-hover) !important;
+  border-color: var(--nav-btn-border-hover) !important;
+  transform: translateX(4px);
+}
+
+.nav-btn.active,
+.sidebar-nav-btn.active,
+.nav-btn-active {
+  background: var(--nav-btn-bg-active) !important;
+  color: var(--nav-btn-text-active) !important;
+  border-color: var(--nav-btn-border-active) !important;
+  box-shadow: var(--shadow-glow-blue);
+}
+
+/* ========================================
+   卡片样式 - 深色背景优化
+   ======================================== */
+.dark-card,
+.glass-card-dark {
+  background: var(--glass-bg-light) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+}
+
+.dark-card:hover,
+.glass-card-dark:hover {
+  background: var(--glass-bg-medium) !important;
+  border-color: var(--glass-border-hover) !important;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+/* === 统计卡片优化 === */
+.stat-card-dark {
+  position: relative;
+  background: var(--glass-bg-light) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-xl);
+  padding: 28px 24px;
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.stat-card-dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-blue);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.stat-card-dark:hover {
+  background: var(--glass-bg-medium) !important;
+  border-color: var(--glass-border-hover) !important;
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+}
+
+.stat-card-dark:hover::before {
+  opacity: 1;
+}
+
+/* === 不同颜色的顶部装饰 === */
+.stat-card-dark.stat-blue::before {
+  background: var(--gradient-blue);
+}
+
+.stat-card-dark.stat-green::before {
+  background: var(--gradient-green);
+}
+
+.stat-card-dark.stat-orange::before {
+  background: var(--gradient-orange);
+}
+
+.stat-card-dark.stat-purple::before {
+  background: var(--gradient-purple);
+}
+
+/* === 统计卡片图标容器 === */
+.stat-icon-wrapper-dark {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-base);
+}
+
+.stat-card-dark:hover .stat-icon-wrapper-dark {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* ========================================
+   快速入口卡片优化
+   ======================================== */
+.quick-card-dark {
+  position: relative;
+  background: var(--glass-bg-light) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-2xl);
+  padding: 32px 28px;
+  overflow: hidden;
+  transition: all var(--transition-base);
+  height: 100%;
+}
+
+.quick-card-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(79, 124, 255, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.quick-card-dark:hover {
+  background: var(--glass-bg-medium) !important;
+  border-color: var(--glass-border-hover) !important;
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: var(--shadow-xl), var(--shadow-glow-blue);
+}
+
+.quick-card-dark:hover::before {
+  opacity: 1;
+}
+
+/* === 光泽扫过效果 === */
+.quick-card-dark::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  transition: transform 0.6s;
+}
+
+.quick-card-dark:hover::after {
+  transform: translateX(100%) translateY(100%) rotate(45deg);
+}
+
+/* ========================================
+   业务阶段标签优化
+   ======================================== */
+.stage-tag-planning {
+  background: var(--stage-planning-bg) !important;
+  border: 1px solid var(--stage-planning-border) !important;
+  color: var(--stage-planning) !important;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.stage-tag-planning:hover {
+  background: rgba(79, 124, 255, 0.25) !important;
+  box-shadow: 0 0 15px rgba(79, 124, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.stage-tag-consulting {
+  background: var(--stage-consulting-bg) !important;
+  border: 1px solid var(--stage-consulting-border) !important;
+  color: var(--stage-consulting) !important;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.stage-tag-consulting:hover {
+  background: rgba(157, 92, 255, 0.25) !important;
+  box-shadow: 0 0 15px rgba(157, 92, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.stage-tag-investment {
+  background: var(--stage-investment-bg) !important;
+  border: 1px solid var(--stage-investment-border) !important;
+  color: var(--stage-investment) !important;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.stage-tag-investment:hover {
+  background: rgba(255, 140, 66, 0.25) !important;
+  box-shadow: 0 0 15px rgba(255, 140, 66, 0.3);
+  transform: translateY(-2px);
+}
+
+.stage-tag-operation {
+  background: var(--stage-operation-bg) !important;
+  border: 1px solid var(--stage-operation-border) !important;
+  color: var(--stage-operation) !important;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.stage-tag-operation:hover {
+  background: rgba(255, 92, 124, 0.25) !important;
+  box-shadow: 0 0 15px rgba(255, 92, 124, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   文字颜色覆盖
+   ======================================== */
+.dark-theme-text-primary {
+  color: var(--text-primary) !important;
+}
+
+.dark-theme-text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.dark-theme-text-tertiary {
+  color: var(--text-tertiary) !important;
+}
+
+/* ========================================
+   Hero区域深色优化
+   ======================================== */
+.hero-dark {
+  position: relative;
+  padding: 48px 0;
+  margin-bottom: 48px;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background: var(--glass-bg-light);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.hero-dark::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(79, 124, 255, 0.15) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   搜索框深色优化
+   ======================================== */
+.search-input-dark {
+  background: var(--glass-bg-light) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+.search-input-dark:focus,
+.search-input-dark:hover {
+  background: var(--glass-bg-medium) !important;
+  border-color: var(--stage-planning-border) !important;
+  box-shadow: 0 0 20px rgba(79, 124, 255, 0.2);
+}
+
+.search-input-dark::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* ========================================
+   徽章样式
+   ======================================== */
+.badge-new {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+/* ========================================
+   按钮样式统一
+   ======================================== */
+.btn-primary-dark {
+  background: var(--gradient-blue) !important;
+  border: none !important;
+  color: white !important;
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-blue);
+}
+
+.btn-secondary-dark {
+  background: var(--glass-bg-light) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all var(--transition-base);
+}
+
+.btn-secondary-dark:hover {
+  background: var(--glass-bg-medium) !important;
+  border-color: var(--glass-border-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ========================================
+   Ant Design组件深色主题覆盖
+   ======================================== */
+
+/* === Table 深色主题 === */
+.dark-card .ant-table {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-card .ant-table-thead > tr > th {
+  background: var(--glass-bg-medium) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  font-weight: 600;
+}
+
+.dark-card .ant-table-tbody > tr {
+  background: transparent !important;
+  transition: all 0.3s;
+}
+
+.dark-card .ant-table-tbody > tr:hover > td {
+  background: var(--glass-bg-light) !important;
+}
+
+.dark-card .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--glass-border) !important;
+  color: var(--text-secondary) !important;
+}
+
+.dark-card .ant-table-summary {
+  background: var(--glass-bg-medium) !important;
+}
+
+.dark-card .ant-table-summary > tr > td {
+  background: var(--glass-bg-medium) !important;
+  border-bottom: none !important;
+  color: var(--text-primary) !important;
+}
+
+/* === Input 深色主题 === */
+.dark-card .ant-input,
+.dark-card .ant-input-number,
+.dark-card .ant-picker {
+  background: var(--glass-bg-light) !important;
+  border-color: var(--glass-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-card .ant-input:hover,
+.dark-card .ant-input-number:hover,
+.dark-card .ant-picker:hover {
+  border-color: var(--glass-border-hover) !important;
+}
+
+.dark-card .ant-input:focus,
+.dark-card .ant-input-number-focused,
+.dark-card .ant-picker-focused {
+  border-color: var(--stage-planning-border) !important;
+  box-shadow: 0 0 0 2px rgba(79, 124, 255, 0.1) !important;
+}
+
+.dark-card .ant-input-number-input {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.dark-card .ant-picker-input > input {
+  color: var(--text-primary) !important;
+}
+
+.dark-card .ant-picker-suffix,
+.dark-card .ant-input-number-handler-wrap {
+  color: var(--text-secondary) !important;
+}
+
+/* === Card 深色主题 === */
+.ant-card.dark-theme {
+  background: var(--glass-bg-light) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-card.dark-theme .ant-card-head {
+  border-bottom: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-card.dark-theme .ant-card-head-title {
+  color: var(--text-primary) !important;
+}
+
+.ant-card.dark-theme .ant-card-body {
+  color: var(--text-secondary) !important;
+}
+
+.ant-typography.dark-theme {
+  color: var(--text-primary) !important;
+}
+
+.ant-typography.dark-theme.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+/* === Modal深色主题 === */
+.ant-modal.dark-theme .ant-modal-content {
+  background: var(--content-bg-secondary) !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+.ant-modal.dark-theme .ant-modal-header {
+  background: var(--glass-bg-light) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.ant-modal.dark-theme .ant-modal-title {
+  color: var(--text-primary) !important;
+}
+
+.ant-modal.dark-theme .ant-modal-body {
+  color: var(--text-secondary) !important;
+}
+
+/* ========================================
+   响应式优化
+   ======================================== */
+@media (max-width: 1024px) {
+  .stat-card-dark,
+  .quick-card-dark {
+    padding: 24px 20px;
+  }
+
+  .stat-icon-wrapper-dark {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-card-dark,
+  .quick-card-dark {
+    padding: 20px 16px;
+  }
+
+  .stat-icon-wrapper-dark {
+    width: 48px;
+    height: 48px;
+  }
+
+  .quick-card-dark:hover {
+    transform: translateY(-6px) scale(1.01);
+  }
+}
+
+/* ========================================
+   性能优化 - 减少动画（可访问性）
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

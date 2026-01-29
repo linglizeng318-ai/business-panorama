@@ -1,0 +1,414 @@
+/* ========================================
+   业务全景图页面样式
+   ======================================== */
+
+/* 统一蓝色系渐变配色方案 */
+:root {
+  --phase-1: #4A90E2;  /* 浅蓝 - 前策咨询 */
+  --phase-2: #357ABD;  /* 中蓝 - 管理咨询 */
+  --phase-3: #2C5F96;  /* 深蓝 - 招商执行 */
+  --phase-4: #1E4470;  /* 最深蓝 - 委托运营 */
+
+  /* 辅助色 - 用于标签 */
+  --tag-delivery: #5B9BD5;  /* 柔和蓝 */
+  --tag-tools: #7F8C8D;     /* 中性灰 */
+  --tag-cases: #95A5A6;     /* 浅灰 */
+
+  /* 背景色 */
+  --panorama-bg: #2B3E50;   /* 深蓝灰背景 */
+  --card-bg: #FFFFFF;        /* 白色卡片背景 */
+}
+
+.panorama-container {
+  animation: fadeInUp 0.6s ease-out;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3a5f 0%, #0f1f38 100%);
+  padding: 40px 48px;
+  margin: -32px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero 头部区域 - 简洁设计 */
+.panorama-hero {
+  padding: 40px 0;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.panorama-hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.panorama-main-title {
+  font-size: 42px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  margin-bottom: 16px !important;
+  letter-spacing: 2px;
+}
+
+.panorama-subtitle {
+  font-size: 16px !important;
+  color: #94a3b8 !important;
+  margin-bottom: 0 !important;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* React Flow 相关样式已移除，现使用 Grid 布局 */
+
+/* 模态框样式优化 */
+.panorama-modal .ant-modal-content {
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.16) !important;
+}
+
+
+.panorama-modal .ant-modal-content {
+  background: #1e293b !important;
+  border: 2px solid #334155 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6) !important;
+}
+
+.panorama-modal .ant-modal-header {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  border-bottom: none !important;
+  padding: 24px 32px !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3) !important;
+}
+
+.panorama-modal .ant-modal-title {
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.panorama-modal .ant-modal-body {
+  padding: 32px !important;
+  background: #0f172a !important;
+  color: #e7d4c0 !important;
+}
+
+.panorama-modal .ant-modal-close-x {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 18px;
+}
+
+.panorama-modal .ant-modal-close-x:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.panorama-modal .ant-divider-inner-text {
+  color: #fbbf24 !important;
+  font-weight: 600 !important;
+}
+
+.panorama-modal .ant-typography {
+  color: #e7d4c0 !important;
+}
+
+.panorama-modal .ant-list-item {
+  border-bottom-color: rgba(245, 158, 11, 0.15) !important;
+}
+
+.panorama-modal .ant-list-item:hover {
+  background: rgba(245, 158, 11, 0.08) !important;
+}
+
+.panorama-modal .ant-divider-horizontal.ant-divider-with-text-left {
+  margin: 20px 0 16px !important;
+  border-color: rgba(251, 191, 36, 0.3) !important;
+}
+
+.panorama-modal .ant-divider-inner-text {
+  font-weight: 600 !important;
+  color: #fbbf24 !important;
+  font-size: 15px !important;
+}
+
+/* 模态框标签样式 - 商务专业风格 */
+.panorama-modal-tag {
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  margin: 0 10px 10px 0 !important;
+  transition: all 0.3s ease !important;
+  border: 2px solid !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.panorama-modal-tag:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.panorama-modal-tag.modal-tag-blue {
+  background: #E3F2FD !important;
+  color: #5B9BD5 !important;
+  border-color: rgba(91, 155, 213, 0.3) !important;
+}
+
+.panorama-modal-tag.modal-tag-green {
+  background: #F5F5F5 !important;
+  color: #7F8C8D !important;
+  border-color: rgba(127, 140, 141, 0.3) !important;
+}
+
+.panorama-modal-tag.modal-tag-gold {
+  background: #F0F0F0 !important;
+  color: #95A5A6 !important;
+  border-color: rgba(149, 165, 166, 0.3) !important;
+}
+
+.panorama-modal-tag.modal-tag-purple {
+  background: rgba(168, 85, 247, 0.2) !important;
+  color: #c084fc !important;
+  border-color: rgba(192, 132, 252, 0.5) !important;
+}
+
+.panorama-modal-tag.modal-tag-cyan {
+  background: rgba(34, 211, 238, 0.2) !important;
+  color: #22d3ee !important;
+  border-color: rgba(34, 211, 238, 0.5) !important;
+}
+
+.panorama-modal-tag.modal-tag-orange {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(217, 119, 6, 0.2) 100%) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(251, 191, 36, 0.6) !important;
+}
+
+/* 模态框列表样式 */
+.panorama-modal .ant-list-item {
+  padding: 14px 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.2s ease;
+}
+
+.panorama-modal .ant-list-item:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  padding: 14px 12px !important;
+  margin: 0 -12px;
+  border-radius: 10px;
+}
+
+.panorama-modal .ant-list-item:last-child {
+  border-bottom: none !important;
+}
+
+/* 区段图标样式 - 暖色调 */
+.panorama-section-icon {
+  font-size: 18px;
+  margin-right: 10px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.icon-deliverable { color: #60a5fa; }
+.icon-tool { color: #cbd5e1; }
+.icon-case { color: #4ade80; }
+.icon-knowledge { color: #c084fc; }
+.icon-model { color: #22d3ee; }
+.icon-duration { color: #fbbf24; }
+
+/* 弹窗按钮样式 */
+.panorama-modal .ant-btn-primary {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.panorama-modal .ant-btn-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4) !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .panorama-hero {
+    padding: 24px 20px;
+  }
+
+  .panorama-main-title {
+    font-size: 24px !important;
+  }
+
+  .panorama-subtitle {
+    font-size: 14px !important;
+  }
+
+  .panorama-stage-node {
+    font-size: 15px;
+    padding: 12px 20px;
+    min-width: 120px;
+  }
+
+  .panorama-task-node {
+    min-width: 130px;
+    max-width: 170px;
+    padding: 12px 14px;
+  }
+
+  .panorama-modal .ant-modal-header,
+  .panorama-modal .ant-modal-body {
+    padding: 20px 24px !important;
+  }
+}
+
+/* 加载动画 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading-placeholder {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ========================================
+   Grid 布局样式
+   ======================================== */
+
+/* 四阶段网格布局 */
+.stages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+  position: relative;
+  max-width: 1920px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 阶段容器 */
+.stage-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 主卡片样式 */
+.main-card {
+  border-radius: 12px;
+  padding: 24px;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.main-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.main-card .stage-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.main-card .stage-subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* 子任务卡片 */
+.task-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.task-card .task-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.task-card .task-description {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.task-card .task-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.task-card .tag {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 500;
+}
+
+/* 响应式调整 */
+@media (max-width: 1400px) {
+  .stages-grid {
+    min-width: 100%;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .stages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .stages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panorama-main-title {
+    font-size: 28px !important;
+  }
+
+  .panorama-subtitle {
+    font-size: 14px !important;
+  }
+}
