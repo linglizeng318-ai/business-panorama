@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
-import { Card, Row, Col, Tag, Empty, Typography, Statistic } from 'antd'
+import { Card, Row, Col, Tag, Empty, Typography, Statistic, Tooltip } from 'antd'
 import {
   BookOutlined,
   CalculatorOutlined,
   ApartmentOutlined,
-  FileTextOutlined
+  FileTextOutlined,
+  RocketOutlined,
+  FileSearchOutlined,
+  CheckCircleOutlined
 } from '@ant-design/icons'
 import { knowledgeItems } from '../data/knowledge'
 import { calculationModels } from '../data/models'
 import './Home.css'
 import '../styles/unifiedDarkTheme.css'
 
-const { Title, Paragraph } = Typography
+const { Title, Paragraph, Text } = Typography
 
 function Home() {
   const [searchParams] = useSearchParams()
@@ -228,6 +231,138 @@ function Home() {
           </Card>
         </Col>
       </Row>
+
+      {/* 业务推进策略 - 横向时间线 */}
+      <div className="strategy-section">
+        <Title level={4} className="section-header">
+          业务推进策略
+        </Title>
+        <Paragraph className="strategy-subtitle">
+          从"求职者心态"转向"门诊专家心态"的三阶段推进方法
+        </Paragraph>
+
+        <div className="strategy-timeline">
+          {/* 阶段一 */}
+          <Tooltip
+            title={
+              <div className="strategy-tooltip-content">
+                <div className="tooltip-section">
+                  <strong>关键动作：</strong>
+                  <p>仅展示 3-5 个硬核案例。不讲通用流程，只讲：甲方遇到了什么死局 + 我们用了什么关键变量 + 最终实现了什么闭环</p>
+                </div>
+                <div className="tooltip-section">
+                  <strong>心态建设：</strong>
+                  <p>明确传达一个信号——我们不是来卖体力的（代运营），我们是来卖脑力的（策略驱动）</p>
+                </div>
+                <div className="tooltip-section">
+                  <strong>关键话术：</strong>
+                  <p>"我们的服务是从'诊断'开始的，所以第一步是顾问合同。没有这个前提，后面的执行都是盲目的。"</p>
+                </div>
+              </div>
+            }
+            placement="top"
+            overlayClassName="strategy-tooltip"
+          >
+            <div className="strategy-card stage-1">
+              <div className="stage-number">01</div>
+              <div className="stage-icon">
+                <RocketOutlined />
+              </div>
+              <div className="stage-title">能力降维打击</div>
+              <div className="stage-subtitle">锁定"顾问"身份</div>
+              <div className="stage-logic">
+                <Text className="logic-label">核心逻辑</Text>
+                <Text className="logic-text">停止证明，开始展示</Text>
+              </div>
+              <div className="hover-tip">悬停查看详情</div>
+            </div>
+          </Tooltip>
+
+          {/* 连接线 */}
+          <div className="timeline-connector">
+            <div className="connector-line"></div>
+            <div className="connector-arrow">→</div>
+          </div>
+
+          {/* 阶段二 */}
+          <Tooltip
+            title={
+              <div className="strategy-tooltip-content">
+                <div className="tooltip-section">
+                  <strong>核心要点：</strong>
+                  <p>既然甲方认可了"顾问费"这个前提，服务建议书就是一份"行动地图"，而非"投标书"</p>
+                </div>
+                <div className="tooltip-section">
+                  <strong>关键策略：</strong>
+                  <p>在第一阶段转向第二阶段的节点上，要顶住甲方的"惯性索取"。甲方可能会说："你先出个详细方案，我看行不行再签顾问合同。"</p>
+                </div>
+                <div className="tooltip-section">
+                  <strong>应对话术：</strong>
+                  <p>"方案是基于深度诊断后的结果。在顾问合同达成前，我们可以提供的是'解决思路'（建议书），而非'执行手册'。因为后者需要我们投入核心专家精力去摸底，这本身就是顾问服务的一部分。"</p>
+                </div>
+              </div>
+            }
+            placement="top"
+            overlayClassName="strategy-tooltip"
+          >
+            <div className="strategy-card stage-2">
+              <div className="stage-number">02</div>
+              <div className="stage-icon">
+                <FileSearchOutlined />
+              </div>
+              <div className="stage-title">服务建议书</div>
+              <div className="stage-subtitle">极简而不失厚度</div>
+              <div className="stage-logic">
+                <Text className="logic-label">核心逻辑</Text>
+                <Text className="logic-text">行动地图，而非投标书</Text>
+              </div>
+              <div className="hover-tip">悬停查看详情</div>
+            </div>
+          </Tooltip>
+
+          {/* 连接线 */}
+          <div className="timeline-connector">
+            <div className="connector-line"></div>
+            <div className="connector-arrow">→</div>
+          </div>
+
+          {/* 阶段三 */}
+          <Tooltip
+            title={
+              <div className="strategy-tooltip-content">
+                <div className="tooltip-section">
+                  <strong>对内策略：</strong>
+                  <p>趁着合同盖章的间隙，带团队进场做深度调研（摸底）。这是为了防止合同签了才发现是个坑，或者发现我们的能力边界覆盖不了甲方的野心。</p>
+                </div>
+                <div className="tooltip-section">
+                  <strong>对外策略：</strong>
+                  <p>表现出"已经进入角色"的姿态，增强甲方的确定性，缩短合同审批的心理时长。</p>
+                </div>
+                <div className="tooltip-section">
+                  <strong>关键提示：</strong>
+                  <p>同步开展工作，解决信息不对称，确保项目顺利推进。</p>
+                </div>
+              </div>
+            }
+            placement="top"
+            overlayClassName="strategy-tooltip"
+          >
+            <div className="strategy-card stage-3">
+              <div className="stage-number">03</div>
+              <div className="stage-icon">
+                <CheckCircleOutlined />
+              </div>
+              <div className="stage-title">合同推进与摸底</div>
+              <div className="stage-subtitle">实地调研，降低风险</div>
+              <div className="stage-logic">
+                <Text className="logic-label">核心逻辑</Text>
+                <Text className="logic-text">同步开展，解决信息不对称</Text>
+              </div>
+              <div className="hover-tip">悬停查看详情</div>
+            </div>
+          </Tooltip>
+        </div>
+      </div>
     </div>
   )
 }
