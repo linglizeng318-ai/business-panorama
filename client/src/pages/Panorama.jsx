@@ -14,10 +14,10 @@ const { Title, Paragraph, Text } = Typography
 
 // 四个阶段的配置
 const stages = [
-  { id: 'stage-1', label: '前策咨询', subtitle: '帮客户"想清楚"', color: '#4A90E2' },
+  { id: 'stage-1', label: '策划咨询', subtitle: '帮客户"想清楚"', color: '#4A90E2' },
   { id: 'stage-2', label: '管理咨询', subtitle: '帮客户"做对了"', color: '#357ABD' },
-  { id: 'stage-3', label: '招商执行', subtitle: '帮客户"招来人"', color: '#2C5F96' },
-  { id: 'stage-4', label: '委托运营', subtitle: '帮客户"持续赚"', color: '#1E4470' },
+  { id: 'stage-3', label: '招商管理', subtitle: '帮客户"招来人"', color: '#2C5F96' },
+  { id: 'stage-4', label: '委托经营', subtitle: '帮客户"持续赚"', color: '#1E4470' },
 ]
 
 // 从数据中提取任务节点，按阶段分组
@@ -65,7 +65,7 @@ function Panorama() {
         <div className="panorama-hero-content">
           <Title level={4} className="panorama-main-title">城市空间运营业务全景图</Title>
           <Paragraph className="panorama-subtitle">
-            前策咨询 → 管理咨询 → 招商执行 → 委托运营 | 全流程业务能力展示
+            策划咨询 → 管理咨询 → 招商管理 → 委托经营 | 全流程业务能力展示
           </Paragraph>
         </div>
       </div>

@@ -5,7 +5,7 @@ export const panoramaNodes = [
     id: 'stage-1',
     type: 'stage',
     position: { x: 100, y: 50 },
-    data: { label: '前策咨询', color: '#4A90E2', subtitle: '帮客户"想清楚"' }
+    data: { label: '策划咨询', color: '#4A90E2', subtitle: '帮客户"想清楚"' }
   },
   {
     id: 'stage-2',
@@ -17,16 +17,16 @@ export const panoramaNodes = [
     id: 'stage-3',
     type: 'stage',
     position: { x: 600, y: 50 },
-    data: { label: '招商执行', color: '#2C5F96', subtitle: '帮客户"招来人"' }
+    data: { label: '招商管理', color: '#2C5F96', subtitle: '帮客户"招来人"' }
   },
   {
     id: 'stage-4',
     type: 'stage',
     position: { x: 850, y: 50 },
-    data: { label: '委托运营', color: '#1E4470', subtitle: '帮客户"持续赚"' }
+    data: { label: '委托经营', color: '#1E4470', subtitle: '帮客户"持续赚"' }
   },
 
-  // ========== 前策咨询阶段任务 ==========
+  // ========== 策划咨询阶段任务 ==========
   {
     id: 'task-1-1',
     type: 'task',
@@ -171,7 +171,7 @@ export const panoramaNodes = [
     }
   },
 
-  // ========== 招商执行阶段任务 ==========
+  // ========== 招商管理阶段任务 ==========
   {
     id: 'task-3-1',
     type: 'task',
@@ -211,7 +211,7 @@ export const panoramaNodes = [
     type: 'task',
     position: { x: 550, y: 390 },
     data: {
-      label: '招商执行',
+      label: '招商管理',
       description: '品牌洽谈、条件协商、报价回价、报店流程、签约执行',
       deliverables: ['谈判记录', '报店请示（含6个附件）', '签约合同'],
       tools: ['谈判工具包', '报店请示模板', '合同模板库'],
@@ -250,7 +250,7 @@ export const panoramaNodes = [
     }
   },
 
-  // ========== 委托运营阶段任务 ==========
+  // ========== 委托经营阶段任务 ==========
   {
     id: 'task-4-1',
     type: 'task',
@@ -388,12 +388,12 @@ export const panoramaEdges = [
 
 // 全景计划模板清单（16个核心附件）
 export const panoramaTemplates = [
-  // 前策咨询工具
-  { id: 't-01', name: '市场调研报告模板', category: '前策咨询', file: '前策-附件1', description: '区域市场分析、竞品调研模板' },
-  { id: 't-02', name: '项目定位方案模板', category: '前策咨询', file: '前策-附件2', description: '商业定位、业态规划方案模板' },
-  { id: 't-03', name: '财务测算模型', category: '前策咨询', file: '前策-附件3', description: 'Excel投资回报测算模型' },
-  { id: 't-04', name: '业态落位图模板', category: '前策咨询', file: '前策-附件4', description: 'CAD业态规划图模板' },
-  { id: 't-05', name: 'SWOT分析模板', category: '前策咨询', file: '前策-附件5', description: '项目优劣势分析工具' },
+  // 策划咨询工具
+  { id: 't-01', name: '市场调研报告模板', category: '策划咨询', file: '策划-附件1', description: '区域市场分析、竞品调研模板' },
+  { id: 't-02', name: '项目定位方案模板', category: '策划咨询', file: '策划-附件2', description: '商业定位、业态规划方案模板' },
+  { id: 't-03', name: '财务测算模型', category: '策划咨询', file: '策划-附件3', description: 'Excel投资回报测算模型' },
+  { id: 't-04', name: '业态落位图模板', category: '策划咨询', file: '策划-附件4', description: 'CAD业态规划图模板' },
+  { id: 't-05', name: 'SWOT分析模板', category: '策划咨询', file: '策划-附件5', description: '项目优劣势分析工具' },
 
   // 管理咨询工具（16个核心附件）
   { id: 't-06', name: '项目组织架构明细及上人计划', category: '管理咨询', file: '管咨-附件1', description: '团队组织架构与人员配置' },
@@ -406,38 +406,38 @@ export const panoramaTemplates = [
   { id: 't-13', name: '合作模式方案模板', category: '管理咨询', file: '管咨-附件8', description: '轻资产合作模式设计模板' },
 
   // 招商执行工具
-  { id: 't-14', name: '招商策略方案模板', category: '招商执行', file: '招商-附件1', description: '招商策略、政策、节奏规划' },
-  { id: 't-15', name: '招商手册模板', category: '招商执行', file: '招商-附件2', description: '项目招商手册标准模板' },
-  { id: 't-16', name: '品牌库管理表', category: '招商执行', file: '招商-附件3', description: '品牌资源库管理工具' },
-  { id: 't-17', name: '品牌评估矩阵', category: '招商执行', file: '招商-附件4', description: '品牌筛选评估工具' },
-  { id: 't-18', name: '租金分解方案模板', category: '招商执行', file: '招商-附件5', description: '租金测算与分解模板' },
-  { id: 't-19', name: '报店请示模板（含6个附件）', category: '招商执行', file: '招商-附件6', description: '报店请示标准模板及附件' },
-  { id: 't-20', name: '招商合同模板库', category: '招商执行', file: '招商-附件7', description: '各类招商合同模板库' },
-  { id: 't-21', name: '租户基础信息表', category: '招商执行', file: '招商-附件8', description: '租户信息登记表' },
-  { id: 't-22', name: '招商周报/月报模板', category: '招商执行', file: '招商-附件9', description: '招商进度汇报模板' },
-  { id: 't-23', name: '招商自查报告', category: '招商执行', file: '招商-附件10', description: '招商阶段性自查模板' },
+  { id: 't-14', name: '招商策略方案模板', category: '招商管理', file: '招商-附件1', description: '招商策略、政策、节奏规划' },
+  { id: 't-15', name: '招商手册模板', category: '招商管理', file: '招商-附件2', description: '项目招商手册标准模板' },
+  { id: 't-16', name: '品牌库管理表', category: '招商管理', file: '招商-附件3', description: '品牌资源库管理工具' },
+  { id: 't-17', name: '品牌评估矩阵', category: '招商管理', file: '招商-附件4', description: '品牌筛选评估工具' },
+  { id: 't-18', name: '租金分解方案模板', category: '招商管理', file: '招商-附件5', description: '租金测算与分解模板' },
+  { id: 't-19', name: '报店请示模板（含6个附件）', category: '招商管理', file: '招商-附件6', description: '报店请示标准模板及附件' },
+  { id: 't-20', name: '招商合同模板库', category: '招商管理', file: '招商-附件7', description: '各类招商合同模板库' },
+  { id: 't-21', name: '租户基础信息表', category: '招商管理', file: '招商-附件8', description: '租户信息登记表' },
+  { id: 't-22', name: '招商周报/月报模板', category: '招商管理', file: '招商-附件9', description: '招商进度汇报模板' },
+  { id: 't-23', name: '招商自查报告', category: '招商管理', file: '招商-附件10', description: '招商阶段性自查模板' },
 
   // 运营管理工具
-  { id: 't-24', name: '开业筹备方案模板', category: '委托运营', file: '运营-附件1', description: '开业筹备全流程方案' },
-  { id: 't-25', name: '租户开业倒排计划管控一览表', category: '委托运营', file: '运营-附件2', description: '租户开业进度管控表' },
-  { id: 't-26', name: '开业营运条件联合检查', category: '委托运营', file: '运营-附件3', description: '开业条件检查清单' },
-  { id: 't-27', name: '商铺装修验收表', category: '委托运营', file: '运营-附件4', description: '租户装修验收标准' },
-  { id: 't-28', name: '租户发票准备检查确认表', category: '委托运营', file: '运营-附件5', description: '开业发票准备清单' },
-  { id: 't-29', name: '年度推广计划表', category: '委托运营', file: '运营-附件6', description: '年度营销推广计划' },
-  { id: 't-30', name: '年度推广方案铺排计划书', category: '委托运营', file: '运营-附件7', description: '营销活动排期计划' },
-  { id: 't-31', name: '营销大纲及排期模板', category: '委托运营', file: '运营-附件8', description: '营销活动策划大纲' },
-  { id: 't-32', name: '租户活动收集', category: '委托运营', file: '运营-附件9', description: '租户活动信息收集表' },
-  { id: 't-33', name: '多经点位规划', category: '委托运营', file: '运营-附件10', description: '多种经营点位规划方案' },
-  { id: 't-34', name: '多经点位规划表', category: '委托运营', file: '运营-附件11', description: '多经点位明细表' },
-  { id: 't-35', name: '运营周报/月报模板', category: '委托运营', file: '运营-附件12', description: '日常运营汇报模板' },
-  { id: 't-36', name: '租金收缴台账', category: '委托运营', file: '运营-附件13', description: '租金管理台账' },
-  { id: 't-37', name: '经营分析报告模板', category: '委托运营', file: '运营-附件14', description: '经营数据分析报告模板' },
-  { id: 't-38', name: '项目年度总结报告模板', category: '委托运营', file: '运营-附件15', description: '年度运营总结模板' },
+  { id: 't-24', name: '开业筹备方案模板', category: '委托经营', file: '运营-附件1', description: '开业筹备全流程方案' },
+  { id: 't-25', name: '租户开业倒排计划管控一览表', category: '委托经营', file: '运营-附件2', description: '租户开业进度管控表' },
+  { id: 't-26', name: '开业营运条件联合检查', category: '委托经营', file: '运营-附件3', description: '开业条件检查清单' },
+  { id: 't-27', name: '商铺装修验收表', category: '委托经营', file: '运营-附件4', description: '租户装修验收标准' },
+  { id: 't-28', name: '租户发票准备检查确认表', category: '委托经营', file: '运营-附件5', description: '开业发票准备清单' },
+  { id: 't-29', name: '年度推广计划表', category: '委托经营', file: '运营-附件6', description: '年度营销推广计划' },
+  { id: 't-30', name: '年度推广方案铺排计划书', category: '委托经营', file: '运营-附件7', description: '营销活动排期计划' },
+  { id: 't-31', name: '营销大纲及排期模板', category: '委托经营', file: '运营-附件8', description: '营销活动策划大纲' },
+  { id: 't-32', name: '租户活动收集', category: '委托经营', file: '运营-附件9', description: '租户活动信息收集表' },
+  { id: 't-33', name: '多经点位规划', category: '委托经营', file: '运营-附件10', description: '多种经营点位规划方案' },
+  { id: 't-34', name: '多经点位规划表', category: '委托经营', file: '运营-附件11', description: '多经点位明细表' },
+  { id: 't-35', name: '运营周报/月报模板', category: '委托经营', file: '运营-附件12', description: '日常运营汇报模板' },
+  { id: 't-36', name: '租金收缴台账', category: '委托经营', file: '运营-附件13', description: '租金管理台账' },
+  { id: 't-37', name: '经营分析报告模板', category: '委托经营', file: '运营-附件14', description: '经营数据分析报告模板' },
+  { id: 't-38', name: '项目年度总结报告模板', category: '委托经营', file: '运营-附件15', description: '年度运营总结模板' },
 ]
 
 // 标准体系文件清单
 export const standardFiles = {
-  '前策咨询标准': [
+  '策划咨询标准': [
     '市场调研工作指引',
     '项目定位工作指引',
     '可行性研究工作指引',
@@ -453,7 +453,7 @@ export const standardFiles = {
     '交付验收标准',
     '合作模式设计指引',
   ],
-  '招商执行标准': [
+  '招商管理标准': [
     '招商策划工作指引',
     '品牌资源管理标准',
     '招商谈判工作指引',
@@ -527,13 +527,13 @@ export const typicalCases = {
       name: '浙里嘉善',
       type: '商业街区',
       data: '50天开业，50%首店率，330万客流，6600万销售',
-      services: ['前策咨询', '管理咨询', '招商执行', '委托运营'],
+      services: ['策划咨询', '管理咨询', '招商管理', '委托经营'],
     },
     {
       name: '合庆里',
       type: '商业街区',
       data: '4个月招商率100%，28个新品牌，获政府100万资金',
-      services: ['招商执行', '委托运营'],
+      services: ['招商管理', '委托经营'],
     },
   ],
   '城市公园': [
@@ -541,30 +541,30 @@ export const typicalCases = {
       name: '虹桥公园',
       type: '城市公园',
       data: '27个点位，200万租金，1500万曝光，深圳顶流',
-      services: ['前策咨询', '招商执行', '委托运营'],
+      services: ['策划咨询', '招商管理', '委托经营'],
     },
     {
       name: '东安湖',
       type: '城市公园',
       data: '22个点位，3000万人次，6000万营业额',
-      services: ['前策咨询', '招商执行', '委托运营'],
+      services: ['策划咨询', '招商管理', '委托经营'],
     },
     {
       name: '犀浦体育公园',
       type: '城市公园',
       data: '98%招商率，800万租金+370万物业，招商+物业一体化',
-      services: ['招商执行', '委托运营'],
+      services: ['招商管理', '委托经营'],
     },
     {
       name: '咸阳湖',
       type: '城市公园',
       data: '半年12间，提资改造',
-      services: ['前策咨询', '管理咨询', '招商执行'],
+      services: ['策划咨询', '管理咨询', '招商管理'],
     },
     {
       name: '驿马河公园',
       type: '城市公园',
-      services: ['前策咨询'],
+      services: ['策划咨询'],
     },
   ],
   '公共场馆': [
@@ -572,31 +572,31 @@ export const typicalCases = {
       name: '科幻馆',
       type: '公共场馆',
       data: '100万客流，70场商业活动，1000万营收',
-      services: ['委托运营'],
+      services: ['委托经营'],
     },
     {
       name: '龙港图书馆',
       type: '公共场馆',
       data: '18万人次，425场活动',
-      services: ['委托运营'],
+      services: ['委托经营'],
     },
     {
       name: '深圳湾体育中心',
       type: '公共场馆',
       data: '1300场赛事，1600场商演',
-      services: ['委托运营'],
+      services: ['委托经营'],
     },
   ],
   '产业园区': [
     {
       name: 'IC产业园',
       type: '产业园区',
-      services: ['前策咨询'],
+      services: ['策划咨询'],
     },
     {
       name: '南京微纳园',
       type: '产业园区',
-      services: ['前策咨询'],
+      services: ['策划咨询'],
     },
     {
       name: '五华数字经济产业园',
@@ -608,7 +608,7 @@ export const typicalCases = {
     {
       name: '沈阳兴华街',
       type: '城市更新',
-      services: ['前策咨询'],
+      services: ['策划咨询'],
     },
   ],
 }
