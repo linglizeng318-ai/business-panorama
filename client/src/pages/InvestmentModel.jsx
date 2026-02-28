@@ -19,6 +19,7 @@ import {
   X
 } from 'lucide-react'
 import InvestmentDashboard from '../components/InvestmentDashboard'
+import SensitivityAnalysis from '../components/SensitivityAnalysis'
 import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, HeadingLevel, BorderStyle } from 'docx'
@@ -1260,6 +1261,17 @@ function InvestmentModel() {
           ref={dashboardRef}
         >
           <InvestmentDashboard formData={formData} theme={theme} />
+
+          {/* 敏感性分析 */}
+          {analysisData && (
+            <div style={{ marginTop: 24 }}>
+              <SensitivityAnalysis
+                baseFormData={formData}
+                theme={theme}
+                analysisData={analysisData}
+              />
+            </div>
+          )}
         </motion.div>
       </div>
 
