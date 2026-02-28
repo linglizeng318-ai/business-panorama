@@ -3,7 +3,7 @@ export const calculationModels = [
     id: 'model-001',
     name: '投资回报率测算',
     category: '前策',
-    description: '专业投资分析：计算项目NPV、IRR、投资回收期，支持敏感性分析',
+    description: '专业投资分析：计算项目NPV、IRR、投资回收期，支持税费计算和敏感性分析',
     inputs: [
       { key: 'landCost', label: '土地成本', type: 'number', unit: '万元', placeholder: '土地获取成本' },
       { key: 'constructionCost', label: '建安成本', type: 'number', unit: '万元', placeholder: '建筑安装成本' },
@@ -15,15 +15,21 @@ export const calculationModels = [
       { key: 'incomeGrowthRate', label: '收入增长率', type: 'number', unit: '%', placeholder: '年均增长率', defaultValue: 3 },
       { key: 'annualCost', label: '年均成本', type: 'number', unit: '万元', placeholder: '运营成本(不含折旧)' },
       { key: 'costGrowthRate', label: '成本增长率', type: 'number', unit: '%', placeholder: '年均增长率', defaultValue: 2 },
-      { key: 'discountRate', label: '折现率', type: 'number', unit: '%', placeholder: '资金成本率', defaultValue: 8 },
-      { key: 'residualRate', label: '残值率', type: 'number', unit: '%', placeholder: '期末资产残值比例', defaultValue: 30 },
+      { key: 'discountRate', label: '折现率', type: 'number', unit: '%', placeholder: '资金成本率', defaultValue: 10 },
+      { key: 'residualRate', label: '建筑残值率', type: 'number', unit: '%', placeholder: '建筑物残值比例', defaultValue: 30 },
+      { key: 'enableTax', label: '启用税费', type: 'checkbox', placeholder: '计算税后现金流', defaultValue: false },
     ],
     calculate: (values) => {
       const { landCost, constructionCost, softCost, workingCapital, constructionPeriod, operatingPeriod,
-              annualIncome, incomeGrowthRate, annualCost, costGrowthRate, discountRate, residualRate } = values
+              annualIncome, incomeGrowthRate, annualCost, costGrowthRate, discountRate, residualRate, enableTax = false } = values
 
       const totalInvestment = landCost + constructionCost + softCost + workingCapital
       const r = discountRate / 100
+      const VAT_RATE = 0.06  // 增值税率6%
+      const INCOME_TAX_RATE = 0.25  // 企业所得税率25%
+
+      // 折旧计算
+      const annualDepreciation = (constructionCost + softCost) / operatingPeriod
 
       // 计算各年现金流
       const cashFlows = []
@@ -36,10 +42,25 @@ export const calculationModels = [
       // 运营期现金流
       let cumulativeCashFlow = -totalInvestment
       let paybackYear = null
+      let discountedCumulative = -totalInvestment
+      let dynamicPaybackYear = null
+
       for (let i = 0; i < operatingPeriod; i++) {
         const income = annualIncome * Math.pow(1 + incomeGrowthRate / 100, i)
         const cost = annualCost * Math.pow(1 + costGrowthRate / 100, i)
-        const netCashFlow = income - cost
+
+        let netCashFlow
+        if (enableTax) {
+          // 启用税费计算
+          const vat = income * VAT_RATE
+          const taxableIncome = income - vat - cost - annualDepreciation
+          const incomeTax = Math.max(0, taxableIncome * INCOME_TAX_RATE)
+          netCashFlow = income - vat - cost - incomeTax
+        } else {
+          // 税前计算
+          netCashFlow = income - cost
+        }
+
         cashFlows.push(netCashFlow)
 
         cumulativeCashFlow += netCashFlow
@@ -48,14 +69,21 @@ export const calculationModels = [
         }
       }
 
-      // 期末残值
-      const residualValue = (landCost + constructionCost) * (residualRate / 100)
-      cashFlows[cashFlows.length - 1] += residualValue + workingCapital
+      // 残值计算（土地保值100%，建筑物按残值率）
+      const landResidual = landCost
+      const buildingResidual = constructionCost * (residualRate / 100)
+      const residualValue = landResidual + buildingResidual + workingCapital
+      cashFlows[cashFlows.length - 1] += residualValue
 
-      // 计算NPV
+      // 计算NPV和动态回收期
       let npv = 0
       for (let i = 0; i < cashFlows.length; i++) {
-        npv += cashFlows[i] / Math.pow(1 + r, i + 1)
+        const discountedCf = cashFlows[i] / Math.pow(1 + r, i + 1)
+        npv += discountedCf
+        discountedCumulative += discountedCf
+        if (dynamicPaybackYear === null && discountedCumulative >= 0) {
+          dynamicPaybackYear = (i + 1) - (discountedCumulative / discountedCf)
+        }
       }
 
       // 计算IRR（使用二分法）
@@ -87,11 +115,14 @@ export const calculationModels = [
       return {
         results: [
           { label: '总投资额', value: totalInvestment.toFixed(0), unit: '万元' },
-          { label: '净现值(NPV)', value: npv.toFixed(0), unit: '万元' },
-          { label: '内部收益率(IRR)', value: (irr * 100).toFixed(2), unit: '%' },
+          { label: `净现值(NPV)`, value: npv.toFixed(0), unit: '万元' },
+          { label: `内部收益率(IRR)`, value: (irr * 100).toFixed(2) + (enableTax ? ' (税后)' : ' (税前)'), unit: '%' },
           { label: '静态投资回报率', value: staticROI.toFixed(2), unit: '%' },
-          { label: '动态投资回收期', value: paybackYear ? paybackYear.toFixed(1) : '>'+operatingPeriod, unit: '年' },
+          { label: '静态投资回收期', value: paybackYear ? paybackYear.toFixed(1) : '>'+operatingPeriod, unit: '年' },
+          { label: '动态投资回收期', value: dynamicPaybackYear ? dynamicPaybackYear.toFixed(1) : '>'+operatingPeriod, unit: '年' },
           { label: '年均净现金流', value: avgCashFlow.toFixed(0), unit: '万元' },
+          { label: '土地残值', value: landResidual.toFixed(0), unit: '万元' },
+          { label: '建筑残值', value: buildingResidual.toFixed(0), unit: '万元' },
         ],
         chartData: {
           type: 'line',

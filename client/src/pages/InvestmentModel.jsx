@@ -259,7 +259,9 @@ function InvestmentModel() {
     annualCost: 3200,
     costGrowthRate: 2,
     discountRate: 8,
-    residualRate: 30
+    residualRate: 30,
+    enableTax: false,  // 是否启用税费计算
+    riskLevel: 'regional'  // 风险等级: core/regional/community/suburban/high
   })
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
@@ -284,16 +286,25 @@ function InvestmentModel() {
       annualCost = 0,
       costGrowthRate = 2,
       discountRate = 8,
-      residualRate = 30
+      residualRate = 30,
+      enableTax = false,
+      riskLevel = 'regional'
     } = formData
 
     const totalInvestment = landCost + constructionCost + softCost + workingCapital
     if (totalInvestment === 0 || annualIncome === 0) return null
 
     const r = discountRate / 100
+    const VAT_RATE = 0.06  // 增值税率6%
+    const INCOME_TAX_RATE = 0.25  // 企业所得税率25%
+
+    // 折旧计算（建安成本+软性成本，按运营期直线折旧）
+    const annualDepreciation = (constructionCost + softCost) / operatingPeriod
+
     const cashFlows = []
     const annualInvestment = totalInvestment / constructionPeriod
 
+    // 建设期现金流
     for (let i = 0; i < constructionPeriod; i++) {
       cashFlows.push({
         year: i + 1,
@@ -305,14 +316,33 @@ function InvestmentModel() {
 
     let cumulative = -totalInvestment
     let paybackYear = null
+    let discountedCumulative = -totalInvestment  // 用于动态回收期
+    let dynamicPaybackYear = null
 
+    // 运营期现金流
     for (let i = 0; i < operatingPeriod; i++) {
       const yearNum = constructionPeriod + i + 1
       const income = annualIncome * Math.pow(1 + incomeGrowthRate / 100, i)
       const cost = annualCost * Math.pow(1 + costGrowthRate / 100, i)
-      const netCashFlow = income - cost
+
+      let netCashFlow
+      let vat = 0
+      let incomeTax = 0
+
+      if (enableTax) {
+        // 启用税费计算
+        vat = income * VAT_RATE
+        const taxableIncome = income - vat - cost - annualDepreciation
+        incomeTax = Math.max(0, taxableIncome * INCOME_TAX_RATE)
+        netCashFlow = income - vat - cost - incomeTax
+      } else {
+        // 不启用税费（税前计算）
+        netCashFlow = income - cost
+      }
+
       cumulative += netCashFlow
 
+      // 静态回收期
       if (paybackYear === null && cumulative >= 0) {
         paybackYear = yearNum - (cumulative / netCashFlow)
       }
@@ -322,21 +352,36 @@ function InvestmentModel() {
         type: 'operation',
         income,
         cost,
+        vat,
+        incomeTax,
         netCashFlow,
         cumulative
       })
     }
 
-    const residualValue = (landCost + constructionCost) * (residualRate / 100)
+    // 残值计算（土地保值100%，建筑物按残值率折旧）
+    const landResidual = landCost  // 土地残值=原值
+    const buildingResidual = constructionCost * (residualRate / 100)  // 建筑物残值
+    const residualValue = landResidual + buildingResidual
+
     if (cashFlows.length > 0) {
       cashFlows[cashFlows.length - 1].residual = residualValue + workingCapital
       cashFlows[cashFlows.length - 1].cumulative += residualValue + workingCapital
     }
 
+    // 计算NPV和IRR
     let npv = 0
     const allCashFlows = cashFlows.map((cf, i) => {
       const totalCf = cf.netCashFlow + (cf.residual || 0)
-      npv += totalCf / Math.pow(1 + r, i + 1)
+      const discountedCf = totalCf / Math.pow(1 + r, i + 1)
+      npv += discountedCf
+
+      // 动态回收期计算
+      discountedCumulative += discountedCf
+      if (dynamicPaybackYear === null && discountedCumulative >= 0) {
+        dynamicPaybackYear = (i + 1) - (discountedCumulative / discountedCf)
+      }
+
       return totalCf
     })
 
@@ -364,12 +409,16 @@ function InvestmentModel() {
       npv,
       irr: irr * 100,
       paybackYear: paybackYear || operatingPeriod + constructionPeriod,
+      dynamicPaybackYear: dynamicPaybackYear || operatingPeriod + constructionPeriod,
       staticROI: (annualIncome - annualCost) / totalInvestment * 100,
       cashFlows,
       constructionPeriod,
       operatingPeriod,
       discountRate,
-      residualRate
+      residualRate,
+      enableTax,
+      landResidual,
+      buildingResidual
     }
   }, [formData])
 
@@ -411,8 +460,8 @@ function InvestmentModel() {
         const metrics = [
           `总投资额: ${analysisData.totalInvestment.toLocaleString()} 万元`,
           `年均收入: ${analysisData.annualIncome.toLocaleString()} 万元`,
-          `内部收益率(IRR): ${analysisData.irr.toFixed(2)}%`,
-          `投资回收期: ${analysisData.paybackYear.toFixed(1)} 年`,
+          `内部收益率(IRR): ${analysisData.irr.toFixed(2)}% ${analysisData.enableTax ? '(税后)' : '(税前)'}`,
+          `动态投资回收期: ${analysisData.dynamicPaybackYear.toFixed(1)} 年`,
           `净现值(NPV): ${analysisData.npv.toFixed(0)} 万元`,
           `静态投资回报率: ${analysisData.staticROI.toFixed(2)}%`
         ]
@@ -555,7 +604,7 @@ function InvestmentModel() {
                 new TableRow({
                   children: [
                     new TableCell({ children: [new Paragraph('内部收益率(IRR)')] }),
-                    new TableCell({ children: [new Paragraph(`${analysisData.irr.toFixed(2)}%`)] }),
+                    new TableCell({ children: [new Paragraph(`${analysisData.irr.toFixed(2)}% ${analysisData.enableTax ? '(税后)' : '(税前)'}`)] }),
                     new TableCell({ children: [new Paragraph(analysisData.irr > 8 ? '优秀' : analysisData.irr > 5 ? '良好' : '一般')] }),
                   ],
                 }),
@@ -568,9 +617,9 @@ function InvestmentModel() {
                 }),
                 new TableRow({
                   children: [
-                    new TableCell({ children: [new Paragraph('投资回收期')] }),
-                    new TableCell({ children: [new Paragraph(`${analysisData.paybackYear.toFixed(1)} 年`)] }),
-                    new TableCell({ children: [new Paragraph(analysisData.paybackYear < 10 ? '较快' : '较长')] }),
+                    new TableCell({ children: [new Paragraph('动态投资回收期')] }),
+                    new TableCell({ children: [new Paragraph(`${analysisData.dynamicPaybackYear.toFixed(1)} 年`)] }),
+                    new TableCell({ children: [new Paragraph(analysisData.dynamicPaybackYear < 10 ? '较快' : '较长')] }),
                   ],
                 }),
                 new TableRow({
@@ -647,7 +696,7 @@ function InvestmentModel() {
               children: [
                 new TextRun({
                   text: analysisData.npv > 0
-                    ? `本项目财务可行。净现值为 ${analysisData.npv.toFixed(0)} 万元，内部收益率为 ${analysisData.irr.toFixed(2)}%，投资回收期为 ${analysisData.paybackYear.toFixed(1)} 年。建议推进项目实施。`
+                    ? `本项目财务可行。净现值为 ${analysisData.npv.toFixed(0)} 万元，内部收益率为 ${analysisData.irr.toFixed(2)}% ${analysisData.enableTax ? '(税后)' : '(税前)'}，动态投资回收期为 ${analysisData.dynamicPaybackYear.toFixed(1)} 年。建议推进项目实施。`
                     : `本项目需要优化。净现值为 ${analysisData.npv.toFixed(0)} 万元，建议重新评估投资规模或收入预期。`,
                   size: 24,
                 }),
@@ -702,7 +751,9 @@ function InvestmentModel() {
       annualCost: 0,
       costGrowthRate: 2,
       discountRate: 8,
-      residualRate: 30
+      residualRate: 30,
+      enableTax: false,
+      riskLevel: 'regional'
     })
   }
 
@@ -715,6 +766,45 @@ function InvestmentModel() {
       position: 'relative',
       overflow: 'hidden'
     }}>
+      {/* 使用场景说明卡片 */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        style={{
+          ...glassStyle,
+          padding: '16px 24px',
+          marginBottom: 24,
+          background: 'rgba(139, 92, 246, 0.08)',
+          borderColor: 'rgba(139, 92, 246, 0.2)',
+          position: 'relative',
+          zIndex: 10
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{
+            width: 40,
+            height: 40,
+            borderRadius: 10,
+            background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0
+          }}>
+            <TrendingUp size={20} color="#fff" />
+          </div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 15, fontWeight: 700, color: theme.textPrimary, marginBottom: 4 }}>
+              💼 投资分析 - 财务可行性决策工具
+            </div>
+            <div style={{ fontSize: 13, color: theme.textSecondary, lineHeight: 1.5 }}>
+              <strong style={{ color: theme.textPrimary }}>使用场景：</strong>
+              计算IRR、NPV、投资回收期等核心财务指标，判断项目整体投资价值
+              <span style={{ marginLeft: 12, color: theme.gold }}>💡 提示：可导出专业分析报告用于决策汇报</span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
       {/* 背景装饰 */}
       <div style={{
         position: 'absolute',
@@ -1008,6 +1098,48 @@ function InvestmentModel() {
 
                 {/* 财务参数 */}
                 <InputGroup title="财务参数" icon={Percent} defaultOpen={false} color={theme.gold}>
+                  {/* 风险等级选择 */}
+                  <div style={{ marginBottom: 12 }}>
+                    <label style={{ fontSize: 12, color: theme.textSecondary, fontWeight: 500, display: 'block', marginBottom: 6 }}>
+                      项目风险等级
+                    </label>
+                    <select
+                      value={formData.riskLevel}
+                      onChange={(e) => {
+                        const level = e.target.value
+                        const discountRates = {
+                          core: 7.5,
+                          regional: 10,
+                          community: 11.5,
+                          suburban: 13,
+                          high: 15
+                        }
+                        setFormData(prev => ({
+                          ...prev,
+                          riskLevel: level,
+                          discountRate: discountRates[level]
+                        }))
+                      }}
+                      style={{
+                        width: '100%',
+                        padding: '10px 14px',
+                        border: `1px solid ${theme.cardBorder}`,
+                        borderRadius: 10,
+                        background: 'rgba(255,255,255,0.03)',
+                        color: theme.textPrimary,
+                        fontSize: 14,
+                        outline: 'none',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <option value="core">核心商圈 (折现率7.5%)</option>
+                      <option value="regional">区域型商业 (折现率10%)</option>
+                      <option value="community">社区商业 (折现率11.5%)</option>
+                      <option value="suburban">郊区项目 (折现率13%)</option>
+                      <option value="high">高风险项目 (折现率15%)</option>
+                    </select>
+                  </div>
+
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                     <InputField
                       label="折现率"
@@ -1015,13 +1147,54 @@ function InvestmentModel() {
                       onChange={(v) => updateField('discountRate', v)}
                       unit="%"
                       step={0.5}
+                      tooltip="可手动调整，或通过风险等级自动设置"
                     />
                     <InputField
                       label="残值率"
                       value={formData.residualRate}
                       onChange={(v) => updateField('residualRate', v)}
                       unit="%"
+                      tooltip="建筑物残值率，土地按100%保值"
                     />
+                  </div>
+
+                  {/* 税费计算开关 */}
+                  <div style={{
+                    marginTop: 12,
+                    padding: '12px 14px',
+                    background: 'rgba(245, 158, 11, 0.1)',
+                    borderRadius: 10,
+                    border: '1px solid rgba(245, 158, 11, 0.2)'
+                  }}>
+                    <label style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      cursor: 'pointer',
+                      fontSize: 13,
+                      color: theme.textPrimary
+                    }}>
+                      <input
+                        type="checkbox"
+                        checked={formData.enableTax}
+                        onChange={(e) => updateField('enableTax', e.target.checked)}
+                        style={{
+                          width: 16,
+                          height: 16,
+                          cursor: 'pointer'
+                        }}
+                      />
+                      <span style={{ fontWeight: 600 }}>启用税费计算</span>
+                      <Info size={12} color={theme.gold} title="包含增值税6%和企业所得税25%，计算税后IRR" />
+                    </label>
+                    <div style={{
+                      fontSize: 11,
+                      color: theme.textMuted,
+                      marginTop: 6,
+                      marginLeft: 26
+                    }}>
+                      开启后计算税后现金流（增值税6% + 所得税25%）
+                    </div>
                   </div>
                 </InputGroup>
 
