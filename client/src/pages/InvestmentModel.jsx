@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import InvestmentDashboard from '../components/InvestmentDashboard'
 import SensitivityAnalysis from '../components/SensitivityAnalysis'
+import ProjectComparison from '../components/ProjectComparison'
 import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 import { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, HeadingLevel, BorderStyle } from 'docx'
@@ -271,6 +272,7 @@ function InvestmentModel() {
   const [projectName, setProjectName] = useState('')
   const [evaluator, setEvaluator] = useState('')
   const [evalDate, setEvalDate] = useState('')
+  const [activeTab, setActiveTab] = useState('analysis') // 'analysis' | 'comparison'
   const dashboardRef = useRef(null)
 
   // 计算分析数据用于导出
@@ -733,6 +735,14 @@ function InvestmentModel() {
 
   const updateField = (key, value) => {
     setFormData(prev => ({ ...prev, [key]: value }))
+  }
+
+  // 加载保存的方案
+  const handleLoadProject = (projectFormData) => {
+    setFormData(projectFormData)
+    setActiveTab('analysis')
+    // 滚动到顶部
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const loadPreset = (preset) => {
@@ -1260,17 +1270,85 @@ function InvestmentModel() {
           style={{ flex: 1, minWidth: 0 }}
           ref={dashboardRef}
         >
-          <InvestmentDashboard formData={formData} theme={theme} />
+          {/* 标签页切换 */}
+          <div style={{
+            display: 'flex',
+            gap: 12,
+            marginBottom: 24,
+            background: theme.cardBg,
+            backdropFilter: 'blur(20px)',
+            borderRadius: 16,
+            padding: 8,
+            border: `1px solid ${theme.cardBorder}`
+          }}>
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => setActiveTab('analysis')}
+              style={{
+                flex: 1,
+                padding: '12px 20px',
+                background: activeTab === 'analysis' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
+                border: 'none',
+                borderRadius: 12,
+                color: activeTab === 'analysis' ? '#fff' : theme.textSecondary,
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.3s',
+                boxShadow: activeTab === 'analysis' ? '0 4px 15px rgba(102, 126, 234, 0.4)' : 'none'
+              }}
+            >
+              📊 投资分析
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => setActiveTab('comparison')}
+              style={{
+                flex: 1,
+                padding: '12px 20px',
+                background: activeTab === 'comparison' ? 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)' : 'transparent',
+                border: 'none',
+                borderRadius: 12,
+                color: activeTab === 'comparison' ? '#fff' : theme.textSecondary,
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.3s',
+                boxShadow: activeTab === 'comparison' ? '0 4px 15px rgba(6, 182, 212, 0.4)' : 'none'
+              }}
+            >
+              🔄 方案对比
+            </motion.button>
+          </div>
 
-          {/* 敏感性分析 */}
-          {analysisData && (
-            <div style={{ marginTop: 24 }}>
-              <SensitivityAnalysis
-                baseFormData={formData}
-                theme={theme}
-                analysisData={analysisData}
-              />
-            </div>
+          {/* 投资分析标签页 */}
+          {activeTab === 'analysis' && (
+            <>
+              <InvestmentDashboard formData={formData} theme={theme} />
+
+              {/* 敏感性分析 */}
+              {analysisData && (
+                <div style={{ marginTop: 24 }}>
+                  <SensitivityAnalysis
+                    baseFormData={formData}
+                    theme={theme}
+                    analysisData={analysisData}
+                  />
+                </div>
+              )}
+            </>
+          )}
+
+          {/* 方案对比标签页 */}
+          {activeTab === 'comparison' && (
+            <ProjectComparison
+              theme={theme}
+              currentFormData={formData}
+              currentAnalysisData={analysisData}
+              onLoadProject={handleLoadProject}
+            />
           )}
         </motion.div>
       </div>
