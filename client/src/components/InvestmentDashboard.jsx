@@ -208,13 +208,19 @@ const InvestmentDashboard = ({ formData, theme: propTheme }) => {
       annualCost = 0,
       costGrowthRate = 2,
       discountRate = 8,
-      residualRate = 30
+      residualRate = 30,
+      enableTax = false
     } = formData
 
     const totalInvestment = landCost + constructionCost + softCost + workingCapital
     if (totalInvestment === 0 || annualIncome === 0) return null
 
     const r = discountRate / 100
+    const VAT_RATE = 0.06  // 增值税率6%
+    const INCOME_TAX_RATE = 0.25  // 企业所得税率25%
+
+    // 折旧计算
+    const annualDepreciation = (constructionCost + softCost) / operatingPeriod
 
     // 计算现金流
     const cashFlows = []
@@ -236,14 +242,32 @@ const InvestmentDashboard = ({ formData, theme: propTheme }) => {
     // 运营期
     let cumulative = -totalInvestment
     let paybackYear = null
+    let discountedCumulative = -totalInvestment
+    let dynamicPaybackYear = null
 
     for (let i = 0; i < operatingPeriod; i++) {
       const yearNum = constructionPeriod + i + 1
       const income = annualIncome * Math.pow(1 + incomeGrowthRate / 100, i)
       const cost = annualCost * Math.pow(1 + costGrowthRate / 100, i)
-      const netCashFlow = income - cost
+
+      let netCashFlow
+      let vat = 0
+      let incomeTax = 0
+
+      if (enableTax) {
+        // 启用税费计算
+        vat = income * VAT_RATE
+        const taxableIncome = income - vat - cost - annualDepreciation
+        incomeTax = Math.max(0, taxableIncome * INCOME_TAX_RATE)
+        netCashFlow = income - vat - cost - incomeTax
+      } else {
+        // 税前计算
+        netCashFlow = income - cost
+      }
+
       cumulative += netCashFlow
 
+      // 静态回收期
       if (paybackYear === null && cumulative >= 0) {
         paybackYear = yearNum - (cumulative / netCashFlow)
       }
@@ -254,23 +278,36 @@ const InvestmentDashboard = ({ formData, theme: propTheme }) => {
         investment: 0,
         income,
         cost,
+        vat,
+        incomeTax,
         netCashFlow,
         cumulative
       })
     }
 
-    // 添加残值
-    const residualValue = (landCost + constructionCost) * (residualRate / 100)
+    // 残值计算（土地保值100%，建筑物按残值率）
+    const landResidual = landCost
+    const buildingResidual = constructionCost * (residualRate / 100)
+    const residualValue = landResidual + buildingResidual
+
     if (cashFlows.length > 0) {
       cashFlows[cashFlows.length - 1].residual = residualValue + workingCapital
       cashFlows[cashFlows.length - 1].cumulative += residualValue + workingCapital
     }
 
-    // 计算NPV
+    // 计算NPV和动态回收期
     let npv = 0
     const allCashFlows = cashFlows.map((cf, i) => {
       const totalCf = cf.netCashFlow + (cf.residual || 0)
-      npv += totalCf / Math.pow(1 + r, i + 1)
+      const discountedCf = totalCf / Math.pow(1 + r, i + 1)
+      npv += discountedCf
+
+      // 动态回收期计算
+      discountedCumulative += discountedCf
+      if (dynamicPaybackYear === null && discountedCumulative >= 0) {
+        dynamicPaybackYear = (i + 1) - (discountedCumulative / discountedCf)
+      }
+
       return totalCf
     })
 
@@ -313,6 +350,7 @@ const InvestmentDashboard = ({ formData, theme: propTheme }) => {
       npv,
       irr: irr * 100,
       paybackYear: paybackYear || operatingPeriod + constructionPeriod,
+      dynamicPaybackYear: dynamicPaybackYear || operatingPeriod + constructionPeriod,
       staticROI: (annualIncome - annualCost) / totalInvestment * 100,
       cashFlows,
       incomeStructure,
@@ -322,7 +360,10 @@ const InvestmentDashboard = ({ formData, theme: propTheme }) => {
         { name: '建安成本', value: constructionCost, color: '#06b6d4' },
         { name: '软性成本', value: softCost, color: '#f59e0b' },
         { name: '流动资金', value: workingCapital, color: '#8b5cf6' }
-      ]
+      ],
+      enableTax,
+      landResidual,
+      buildingResidual
     }
   }, [formData])
 
@@ -598,7 +639,7 @@ const InvestmentDashboard = ({ formData, theme: propTheme }) => {
           theme={theme}
         />
         <KPICard
-          title="内部收益率"
+          title={`内部收益率${analysisData.enableTax ? ' (税后)' : ' (税前)'}`}
           value={analysisData.irr.toFixed(1)}
           unit="%"
           icon={Percent}
@@ -609,12 +650,12 @@ const InvestmentDashboard = ({ formData, theme: propTheme }) => {
           theme={theme}
         />
         <KPICard
-          title="投资回收期"
-          value={analysisData.paybackYear.toFixed(1)}
+          title="动态投资回收期"
+          value={analysisData.dynamicPaybackYear.toFixed(1)}
           unit="年"
           icon={Clock}
-          trend={analysisData.paybackYear < 10 ? 'up' : 'down'}
-          trendValue={analysisData.paybackYear < 10 ? '回收周期较快' : '回收周期较长'}
+          trend={analysisData.dynamicPaybackYear < 10 ? 'up' : 'down'}
+          trendValue={analysisData.dynamicPaybackYear < 10 ? '回收周期较快' : '回收周期较长'}
           gradient="linear-gradient(135deg, #f59e0b 0%, #d97706 100%)"
           delay={0.3}
           theme={theme}
