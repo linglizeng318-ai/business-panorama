@@ -5,12 +5,13 @@ import { AuthProvider, useAuth } from './contexts/AuthContext'
 import AppLayout from './components/AppLayout'
 import Home from './pages/Home'
 import Knowledge from './pages/Knowledge'
-import ScoringCard from './pages/ScoringCard'
 import Models from './pages/Models'
 import Panorama from './pages/Panorama'
 import PanoramaTest from './pages/PanoramaTest'
 import InvestmentModel from './pages/InvestmentModel'
 import ProjectEvaluationScorecard from './pages/ProjectEvaluationScorecard'
+import OpportunityPool from './pages/OpportunityPool'
+import ProjectFollowUp from './pages/ProjectFollowUp'
 import ExportHistory from './pages/ExportHistory'
 import Login from './pages/Login'
 import DarkThemeExample from './components/DarkThemeExample'
@@ -31,8 +32,9 @@ function AppContent() {
       <AppLayout>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/opportunity" element={<OpportunityPool />} />
+          <Route path="/follow-up" element={<ProjectFollowUp />} />
           <Route path="/knowledge" element={<Knowledge />} />
-          <Route path="/scoring" element={<ScoringCard />} />
           <Route path="/models" element={<Models />} />
           <Route path="/analysis" element={<InvestmentModel />} />
           <Route path="/panorama" element={<Panorama />} />

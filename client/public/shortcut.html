@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商业全景系统 - 快捷入口</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1209 0%, #3d2810 50%, #2a1c0e 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .bg-particles {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: rgba(255, 107, 0, 0.3);
+      border-radius: 50%;
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      padding: 56px 48px;
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: cardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform: translateY(40px);
+      opacity: 0;
+    }
+    @keyframes cardIn {
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .logo-wrap {
+      width: 100px; height: 100px;
+      margin: 0 auto 28px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 16px 40px rgba(255, 107, 0, 0.35);
+      animation: pulse 3s ease-in-out infinite;
+      position: relative;
+      border: 2px solid #F0F0F0;
+    }
+    .logo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 26px;
+      background: rgba(255, 107, 0, 0.2);
+      z-index: -1;
+      filter: blur(16px);
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 16px 40px rgba(255, 107, 0, 0.35); }
+      50% { box-shadow: 0 16px 60px rgba(255, 107, 0, 0.55); }
+    }
+    .logo-text {
+      font-family: 'Times New Roman', 'Georgia', 'Noto Serif', serif;
+      font-size: 42px;
+      font-weight: 700;
+      font-style: italic;
+      color: #FF6B00;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    h1 {
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+      margin-bottom: 36px;
+      letter-spacing: 2px;
+    }
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 48px;
+      background: linear-gradient(135deg, #FF6B00 0%, #FF8C33 100%);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 600;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 8px 24px rgba(255, 107, 0, 0.4);
+      letter-spacing: 1px;
+    }
+    .enter-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(255, 107, 0, 0.55);
+    }
+    .enter-btn:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+    .enter-btn svg {
+      width: 20px; height: 20px;
+      transition: transform 0.3s;
+    }
+    .enter-btn:hover svg {
+      transform: translateX(4px);
+    }
+    .status {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 13px;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .url-info {
+      margin-top: 16px;
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 12px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-particles" id="particles"></div>
+  <div class="card">
+    <div class="logo-wrap">
+      <span class="logo-text">HR</span>
+    </div>
+    <h1>商业全景系统</h1>
+    <p class="subtitle">BUSINESS PANORAMA</p>
+    <a href="/" class="enter-btn">
+      进入系统
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </a>
+    <div class="status">
+      <span class="status-dot"></span>
+      <span>系统运行中</span>
+    </div>
+    <div class="url-info" id="url-display"></div>
+    <script>document.getElementById('url-display').textContent = location.host;</script>
+  </div>
+  <script>
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.width = p.style.height = (Math.random() * 4 + 2) + 'px';
+      container.appendChild(p);
+    }
+  </script>
+</body>
+</html>

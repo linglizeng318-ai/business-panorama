@@ -4,7 +4,6 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import {
   Home,
   BookOpen,
-  ClipboardCheck,
   Calculator,
   TrendingUp,
   Network,
@@ -13,7 +12,10 @@ import {
   ChevronRight,
   Search,
   Target,
-  History
+  History,
+  Layers,
+  Store,
+  ClipboardList
 } from 'lucide-react'
 import RoleSwitcher from './RoleSwitcher'
 
@@ -27,18 +29,33 @@ const menuItems = [
     gradient: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)'
   },
   {
-    path: '/knowledge',
-    icon: BookOpen,
-    label: '知识库',
-    color: '#10b981',
-    gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-  },
-  {
-    path: '/scoring',
-    icon: ClipboardCheck,
-    label: '项目判断模型',
+    path: '/opportunity',
+    icon: Layers,
+    label: '机会池',
     color: '#ec4899',
     gradient: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)'
+  },
+  {
+    path: '/follow-up',
+    icon: ClipboardList,
+    label: '项目跟进清单',
+    color: '#14b8a6',
+    gradient: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)'
+  },
+  {
+    path: '/merchant-pool',
+    icon: Store,
+    label: '商家资源储备池',
+    color: '#f97316',
+    gradient: 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)',
+    badge: 'NEW'
+  },
+  {
+    path: '/evaluation',
+    icon: Target,
+    label: '前期评估',
+    color: '#f59e0b',
+    gradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)'
   },
   {
     path: '/models',
@@ -52,8 +69,7 @@ const menuItems = [
     icon: TrendingUp,
     label: '投资分析',
     color: '#8b5cf6',
-    gradient: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
-    badge: 'NEW'
+    gradient: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)'
   },
   {
     path: '/panorama',
@@ -63,11 +79,11 @@ const menuItems = [
     gradient: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)'
   },
   {
-    path: '/evaluation',
-    icon: Target,
-    label: '前期评估',
-    color: '#f59e0b',
-    gradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)'
+    path: '/knowledge',
+    icon: BookOpen,
+    label: '知识库',
+    color: '#10b981',
+    gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
   },
   {
     path: '/history',

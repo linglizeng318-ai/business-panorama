@@ -76,38 +76,58 @@ function Panorama() {
           const tasks = getTasksByStage(stageIndex)
 
           return (
-            <div key={stage.id} className={`stage-column stage-${stageIndex + 1}`}>
-              {/* 主卡片 */}
-              <div className="main-card" style={{
-                background: `linear-gradient(135deg, ${stage.color} 0%, ${stages[stageIndex + 1]?.color || stage.color} 100%)`
-              }}>
-                <div className="stage-title">{stage.label}</div>
-                <div className="stage-subtitle">{stage.subtitle}</div>
+            <>
+              <div key={stage.id} className={`stage-column stage-${stageIndex + 1}`}>
+                {/* 主卡片 */}
+                <div className="main-card">
+                  <div className="stage-title">{stage.label}</div>
+                  <div className="stage-subtitle">{stage.subtitle}</div>
+                </div>
+
+                {/* 子任务卡片 */}
+                {tasks.map(task => (
+                  <div
+                    key={task.id}
+                    className="task-card"
+                    onClick={() => handleTaskClick(task)}
+                  >
+                    <div className="task-title">{task.data.label}</div>
+                    <div className="task-description">{task.data.description}</div>
+                    <div className="task-tags">
+                      {task.data.deliverables?.length > 0 && (
+                        <span className="tag">交付：{task.data.deliverables[0]}</span>
+                      )}
+                      {task.data.tools?.length > 0 && (
+                        <span className="tag">工具：{task.data.tools[0]}</span>
+                      )}
+                      {task.data.cases?.length > 0 && (
+                        <span className="tag">案例：{task.data.cases[0]}</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              {/* 子任务卡片 */}
-              {tasks.map(task => (
-                <div
-                  key={task.id}
-                  className="task-card"
-                  onClick={() => handleTaskClick(task)}
-                >
-                  <div className="task-title">{task.data.label}</div>
-                  <div className="task-description">{task.data.description}</div>
-                  <div className="task-tags">
-                    {task.data.deliverables?.length > 0 && (
-                      <span className="tag">交付：{task.data.deliverables[0]}</span>
-                    )}
-                    {task.data.tools?.length > 0 && (
-                      <span className="tag">工具：{task.data.tools[0]}</span>
-                    )}
-                    {task.data.cases?.length > 0 && (
-                      <span className="tag">案例：{task.data.cases[0]}</span>
-                    )}
-                  </div>
+              {/* 阶段间箭头 */}
+              {stageIndex < stages.length - 1 && (
+                <div key={`arrow-${stageIndex}`} className="stage-arrow">
+                  <svg width="48" height="24" viewBox="0 0 48 24">
+                    <defs>
+                      <linearGradient id={`arrow-gradient-${stageIndex}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor={stage.color} stopOpacity="0.6" />
+                        <stop offset="100%" stopColor={stages[stageIndex + 1]?.color || stage.color} stopOpacity="0.8" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,12 L36,12 L36,6 L48,12 L36,18 L36,12"
+                      fill={`url(#arrow-gradient-${stageIndex})`}
+                      stroke="rgba(255, 255, 255, 0.3)"
+                      strokeWidth="1"
+                    />
+                  </svg>
                 </div>
-              ))}
-            </div>
+              )}
+            </>
           )
         })}
       </div>

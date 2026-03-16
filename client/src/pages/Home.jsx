@@ -8,7 +8,11 @@ import {
   FileTextOutlined,
   RocketOutlined,
   FileSearchOutlined,
-  CheckCircleOutlined
+  CheckCircleOutlined,
+  ArrowRightOutlined,
+  CheckSquareOutlined,
+  LineChartOutlined,
+  GlobalOutlined
 } from '@ant-design/icons'
 import { knowledgeItems } from '../data/knowledge'
 import { calculationModels } from '../data/models'
@@ -154,6 +158,126 @@ function Home() {
           <Paragraph className="main-subtitle dark-theme-text-secondary">
             集成前策顾问、管理咨询、招商、运营全流程的知识管理与业务工具平台
           </Paragraph>
+        </div>
+      </div>
+
+      {/* 决策流程引导 */}
+      <div className="workflow-guide-section">
+        <Title level={4} className="section-main-title">
+          如何使用本平台
+        </Title>
+        <Paragraph className="section-subtitle" style={{ color: 'rgba(255,255,255,0.6)', textAlign: 'center', marginBottom: 32 }}>
+          根据项目评估阶段，选择合适的工具模块
+        </Paragraph>
+
+        <div className="workflow-timeline">
+          {/* 步骤1：前期评估 */}
+          <div className="workflow-step" onClick={() => navigate('/evaluation')}>
+            <div className="step-number">01</div>
+            <div className="step-icon" style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' }}>
+              <CheckSquareOutlined style={{ fontSize: 24 }} />
+            </div>
+            <div className="step-content">
+              <div className="step-title">前期评估</div>
+              <div className="step-description">项目定性判断</div>
+              <div className="step-scenario">
+                <Text className="scenario-label">使用场景：</Text>
+                <Text className="scenario-text">快速评估项目可行性，打分判断是否值得深入</Text>
+              </div>
+              <div className="step-output">
+                <Text className="output-label">输出成果：</Text>
+                <Text className="output-text">项目评分、各维度分析</Text>
+              </div>
+            </div>
+            <div className="step-action">点击进入 →</div>
+          </div>
+
+          {/* 箭头 */}
+          <div className="workflow-arrow">
+            <ArrowRightOutlined style={{ fontSize: 24, color: 'rgba(255,255,255,0.3)' }} />
+          </div>
+
+          {/* 步骤2：测算模型 */}
+          <div className="workflow-step" onClick={() => navigate('/models')}>
+            <div className="step-number">02</div>
+            <div className="step-icon" style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}>
+              <CalculatorOutlined style={{ fontSize: 24 }} />
+            </div>
+            <div className="step-content">
+              <div className="step-title">测算模型</div>
+              <div className="step-description">业务细节测算</div>
+              <div className="step-scenario">
+                <Text className="scenario-label">使用场景：</Text>
+                <Text className="scenario-text">计算租金、坪效、运营成本等具体业务指标</Text>
+              </div>
+              <div className="step-output">
+                <Text className="output-label">输出成果：</Text>
+                <Text className="output-text">租金测算、坪效分析等</Text>
+              </div>
+            </div>
+            <div className="step-action">点击进入 →</div>
+          </div>
+
+          {/* 箭头 */}
+          <div className="workflow-arrow">
+            <ArrowRightOutlined style={{ fontSize: 24, color: 'rgba(255,255,255,0.3)' }} />
+          </div>
+
+          {/* 步骤3：投资分析 */}
+          <div className="workflow-step" onClick={() => navigate('/analysis')}>
+            <div className="step-number">03</div>
+            <div className="step-icon" style={{ background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)' }}>
+              <LineChartOutlined style={{ fontSize: 24 }} />
+            </div>
+            <div className="step-content">
+              <div className="step-title">投资分析</div>
+              <div className="step-description">财务可行性决策</div>
+              <div className="step-scenario">
+                <Text className="scenario-label">使用场景：</Text>
+                <Text className="scenario-text">计算IRR、NPV、回收期，判断投资决策</Text>
+              </div>
+              <div className="step-output">
+                <Text className="output-label">输出成果：</Text>
+                <Text className="output-text">投资分析报告、决策建议</Text>
+              </div>
+            </div>
+            <div className="step-action">点击进入 →</div>
+          </div>
+
+          {/* 箭头 */}
+          <div className="workflow-arrow">
+            <ArrowRightOutlined style={{ fontSize: 24, color: 'rgba(255,255,255,0.3)' }} />
+          </div>
+
+          {/* 步骤4：全景计划 */}
+          <div className="workflow-step" onClick={() => navigate('/panorama')}>
+            <div className="step-number">04</div>
+            <div className="step-icon" style={{ background: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)' }}>
+              <GlobalOutlined style={{ fontSize: 24 }} />
+            </div>
+            <div className="step-content">
+              <div className="step-title">全景计划</div>
+              <div className="step-description">全流程业务规划</div>
+              <div className="step-scenario">
+                <Text className="scenario-label">使用场景：</Text>
+                <Text className="scenario-text">查看策划→咨询→招商→运营全业务流程</Text>
+              </div>
+              <div className="step-output">
+                <Text className="output-label">输出成果：</Text>
+                <Text className="output-text">业务全景图、工作计划</Text>
+              </div>
+            </div>
+            <div className="step-action">点击进入 →</div>
+          </div>
+        </div>
+
+        <div className="guide-tips">
+          <div className="tip-card">
+            <CheckCircleOutlined style={{ fontSize: 18, color: '#10b981', marginRight: 8 }} />
+            <Text style={{ color: 'rgba(255,255,255,0.8)' }}>
+              <strong style={{ color: '#fff' }}>提示：</strong>各模块可独立使用，也可按流程依次推进
+            </Text>
+          </div>
         </div>
       </div>
 

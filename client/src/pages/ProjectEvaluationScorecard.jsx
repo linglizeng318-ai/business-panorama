@@ -308,6 +308,42 @@ const ProjectEvaluationScorecard = () => {
       padding: 32
     }}>
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+        {/* 使用场景说明卡片 */}
+        <div style={{
+          padding: '16px 24px',
+          marginBottom: 24,
+          background: 'rgba(245, 158, 11, 0.08)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          border: '1px solid rgba(245, 158, 11, 0.2)',
+          borderRadius: 16
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{
+              width: 40,
+              height: 40,
+              borderRadius: 10,
+              background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0
+            }}>
+              <Check size={20} color="#fff" />
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontSize: 15, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
+                ✅ 前期评估 - 项目定性判断工具
+              </div>
+              <div style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.7)', lineHeight: 1.5 }}>
+                <strong style={{ color: '#fff' }}>使用场景：</strong>
+                快速评估项目可行性，通过五大维度打分判断是否值得深入推进
+                <span style={{ marginLeft: 12, color: '#f59e0b' }}>💡 提示：评分≥7.0建议进入"测算模型"和"投资分析"阶段</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Header */}
         <div style={{ marginBottom: 32 }}>
           <div style={{

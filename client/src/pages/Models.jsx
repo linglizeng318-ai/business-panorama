@@ -585,6 +585,45 @@ function Models() {
       position: 'relative',
       overflow: 'hidden'
     }}>
+      {/* 使用场景说明卡片 */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        style={{
+          ...glassStyle,
+          padding: '16px 24px',
+          marginBottom: 24,
+          background: 'rgba(16, 185, 129, 0.08)',
+          borderColor: 'rgba(16, 185, 129, 0.2)',
+          position: 'relative',
+          zIndex: 10
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{
+            width: 40,
+            height: 40,
+            borderRadius: 10,
+            background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0
+          }}>
+            <Calculator size={20} color="#fff" />
+          </div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 15, fontWeight: 700, color: theme.textPrimary, marginBottom: 4 }}>
+              📊 测算模型 - 业务细节测算工具
+            </div>
+            <div style={{ fontSize: 13, color: theme.textSecondary, lineHeight: 1.5 }}>
+              <strong style={{ color: theme.textPrimary }}>使用场景：</strong>
+              用于计算租金、坪效、运营成本等具体业务指标，为投资分析提供数据基础
+              <span style={{ marginLeft: 12, color: theme.gold }}>💡 提示：完成测算后可进入"投资分析"进行财务决策</span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
       {/* 背景装饰 */}
       <div style={{
         position: 'absolute',
